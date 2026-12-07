@@ -1,0 +1,107 @@
+1
+00:00:00,600 --> 00:00:10,810
+Here's an uncomfortable truth. On average, companies take months to discover that someone has broken in. The attacker isn't loud. They're quiet, and patient.
+
+2
+00:00:11,110 --> 00:00:22,820
+A server starts talking to a crypto-mining address at three a.m. An access key is suddenly used from a country you've never worked in. A bucket full of customer data quietly appears.
+
+3
+00:00:23,120 --> 00:00:31,890
+AWS has a set of services that watch for exactly these signals, all day. The names sound alike, so let's put them on one map.
+
+4
+00:00:32,690 --> 00:00:34,265
+Detecting threats.
+
+5
+00:00:34,565 --> 00:00:48,635
+Quick recap. CloudTrail records every API call, Config tracks every change, WAF and Shield protect the edge. Those are records and walls. Now we need detectives, services that read the records and spot trouble.
+
+6
+00:00:48,935 --> 00:00:51,185
+So here's the one line to remember.
+
+7
+00:00:51,485 --> 00:01:03,735
+GuardDuty finds threats. Inspector finds vulnerabilities. Macie finds sensitive data. Detective helps investigate. And Security Hub brings all the findings together in one place.
+
+8
+00:01:04,035 --> 00:01:17,645
+GuardDuty first. Turn it on with one click, in every Region. It reads CloudTrail events, VPC flow logs and DNS logs, without you setting any of them up, and uses threat intelligence and machine learning.
+
+9
+00:01:17,945 --> 00:01:31,455
+It raises findings like, this EC2 instance is talking to a known crypto-mining server. Or, these credentials are being used from an unusual location. Or, someone just disabled CloudTrail logging.
+
+10
+00:01:31,755 --> 00:01:41,245
+You can send findings to EventBridge, and act automatically. For example, isolate the instance by switching it to a security group with no rules.
+
+11
+00:01:41,545 --> 00:01:58,855
+Inspector looks for weaknesses before anyone uses them. It scans EC2 instances, container images in ECR, and Lambda functions, for known software vulnerabilities, and for unintended network exposure. And it rescans when new vulnerabilities are published.
+
+12
+00:01:59,155 --> 00:02:12,425
+Macie looks inside your S3 buckets, for sensitive data. Credit card numbers, ID numbers, names and addresses. It tells you which buckets hold sensitive data, and whether any of them are public or shared.
+
+13
+00:02:12,725 --> 00:02:26,175
+Detective helps when something has already happened. It builds a graph from your logs, so you can see which user, which IP and which resources were involved, over time. Investigations that took days, take minutes.
+
+14
+00:02:26,475 --> 00:02:44,045
+And Security Hub is the single dashboard. It collects findings from GuardDuty, Inspector, Macie, Config, and partner tools, across all accounts. And it checks your setup against standards, like the AWS Foundational Security Best Practices and the CIS benchmark, with a score.
+
+15
+00:02:44,345 --> 00:02:55,715
+Think of a city's safety system. GuardDuty is the police patrol, watching for suspicious behaviour. Inspector is the building inspector, finding weak locks before burglars do.
+
+16
+00:02:56,015 --> 00:03:07,505
+Macie is the document auditor who knows where the sensitive files are. Detective is the crime investigator. And Security Hub is the control room, where every report comes together.
+
+17
+00:03:07,805 --> 00:03:09,515
+Okay, pause and think.
+
+18
+00:03:09,815 --> 00:03:19,185
+Your compliance team asks, do any of our S3 buckets contain customer card numbers, and is any of that data public? Which service answers that?
+
+19
+00:03:25,485 --> 00:03:37,635
+Amazon Macie. It scans S3 for sensitive data like card numbers, and reports which buckets hold it, and whether those buckets are public or shared. GuardDuty looks for threats, not data.
+
+20
+00:03:37,935 --> 00:03:51,905
+So, the quiet attacker? GuardDuty flags the server talking to a mining address within minutes. Security Hub collects it with every other finding. And an EventBridge rule can isolate the server before anyone wakes up.
+
+21
+00:03:52,205 --> 00:04:11,055
+Exam tip. Intelligent threat detection from logs means GuardDuty. Vulnerability scanning of EC2, containers and Lambda means Inspector. Sensitive data in S3 means Macie. Root-cause investigation means Detective. A central view of findings and compliance means Security Hub.
+
+22
+00:04:11,355 --> 00:04:22,065
+Common mistake. Thinking GuardDuty blocks attacks. It detects and reports. To act, connect its findings to EventBridge and automation, or to WAF and security groups.
+
+23
+00:04:22,365 --> 00:04:23,790
+Quick recap.
+
+24
+00:04:24,090 --> 00:04:28,980
+One. GuardDuty detects threats from your logs, with one click, in every Region.
+
+25
+00:04:29,280 --> 00:04:35,950
+Two. Inspector finds vulnerabilities, Macie finds sensitive data, and Detective helps investigate.
+
+26
+00:04:36,250 --> 00:04:42,020
+Three. Security Hub collects all findings across accounts, and scores you against standards.
+
+27
+00:04:42,320 --> 00:04:50,570
+Up next, a new module. Infrastructure as code on AWS, starting with why, and CloudFormation basics. See you there.

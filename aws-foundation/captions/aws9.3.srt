@@ -1,0 +1,115 @@
+1
+00:00:00,600 --> 00:00:09,070
+A critical security patch comes out on Tuesday. You have forty servers. Logging in to each one, one by one, takes most of a day.
+
+2
+00:00:09,370 --> 00:00:19,460
+And to log in, you need SSH keys on everyone's laptops, and port twenty two open somewhere. Two security risks, just to apply a security fix.
+
+3
+00:00:19,760 --> 00:00:28,230
+There's a better way. One service to reach, configure and patch every server, with no open ports and no keys. Systems Manager.
+
+4
+00:00:29,030 --> 00:00:31,540
+Operating fleets with Systems Manager.
+
+5
+00:00:31,840 --> 00:00:43,270
+Quick recap. CloudWatch shows how resources perform. CloudTrail records who did what, and Config tracks how resources change. Now let's actually operate our servers, at scale.
+
+6
+00:00:43,570 --> 00:00:45,820
+So here's the one line to remember.
+
+7
+00:00:46,120 --> 00:00:56,450
+Systems Manager lets you reach, configure and patch your servers in bulk, through an agent and an IAM role, with no SSH keys and no inbound ports.
+
+8
+00:00:56,750 --> 00:01:12,860
+The setup is simple. The SSM agent comes pre-installed on Amazon Linux, and on most AWS Windows and Ubuntu images. Give the server an instance profile with the managed policy Amazon SSM Managed Instance Core.
+
+9
+00:01:13,160 --> 00:01:24,990
+The agent connects out to Systems Manager. Nothing connects in. Even a server in a private subnet works, through a NAT gateway, or through VPC endpoints for Systems Manager.
+
+10
+00:01:25,290 --> 00:01:34,740
+First, Session Manager. Open a shell on any server, from the console or the CLI. No bastion host, no keys, no port twenty two.
+
+11
+00:01:35,040 --> 00:01:46,610
+Who can connect is controlled by IAM. And every session can be logged to S3 or CloudWatch Logs, command by command. Much better for audits than shared SSH keys.
+
+12
+00:01:46,910 --> 00:01:59,140
+Next, Parameter Store. A central place for configuration. Database host names, feature flags, and secrets like API keys, stored as SecureString, encrypted with KMS.
+
+13
+00:01:59,440 --> 00:02:15,250
+Your app reads them at start-up, with its IAM role. Change a value once, and every server picks it up. Standard parameters are free. For secrets that need automatic rotation, Secrets Manager is the better fit, and we'll meet it in the security module.
+
+14
+00:02:15,550 --> 00:02:26,980
+Then Patch Manager. You define a patch baseline, which updates to approve, like all security patches, seven days after release. And a maintenance window, like Sunday at two a.m.
+
+15
+00:02:27,280 --> 00:02:37,450
+Systems Manager patches every matching server in that window, in batches, and reports which ones are compliant. Tuesday's forty servers become one setting.
+
+16
+00:02:37,750 --> 00:02:53,240
+And Run Command. Run the same script on hundreds of servers at once. Restart a service, collect a log file, check a version. Target them by tag, like environment equals production. Fleet Manager adds a console view of every server.
+
+17
+00:02:53,540 --> 00:03:04,510
+Think of a building maintenance team. Session Manager is the master access card, logged at every door. Parameter Store is the central notice board every flat reads.
+
+18
+00:03:04,810 --> 00:03:12,300
+And Patch Manager is the scheduled Sunday maintenance, done for every flat, with a checklist that shows which ones are done.
+
+19
+00:03:12,600 --> 00:03:14,310
+Okay, pause and think.
+
+20
+00:03:14,610 --> 00:03:23,480
+A new server in a private subnet doesn't show up in Systems Manager, so you can't start a session. The agent is installed. What do you check?
+
+21
+00:03:29,780 --> 00:03:45,070
+Two things. The instance profile must include the Amazon SSM Managed Instance Core policy. And the server needs an outbound path to Systems Manager, through a NAT gateway, or VPC interface endpoints for SSM.
+
+22
+00:03:45,370 --> 00:03:59,360
+So, Tuesday's patch on forty servers? A patch baseline and a Sunday maintenance window, and Systems Manager does it in batches, with a report at the end. No keys on laptops, no open ports, and every session logged.
+
+23
+00:03:59,660 --> 00:04:16,750
+Exam tip. Secure shell access without SSH keys, bastion hosts or open inbound ports means Session Manager. Run commands or patch many instances at once means Run Command and Patch Manager. Store configuration securely means Parameter Store.
+
+24
+00:04:17,050 --> 00:04:28,580
+Common mistake. Forgetting that the agent needs an outbound route. A private server with no NAT gateway and no SSM endpoints can't register, and simply never appears.
+
+25
+00:04:28,880 --> 00:04:30,305
+Quick recap.
+
+26
+00:04:30,605 --> 00:04:37,295
+One. Systems Manager works through the SSM agent and an instance profile. Nothing connects in.
+
+27
+00:04:37,595 --> 00:04:45,685
+Two. Session Manager replaces SSH, with IAM access and full logging. Parameter Store holds configuration.
+
+28
+00:04:45,985 --> 00:04:50,855
+Three. Patch Manager and Run Command operate whole fleets, by tag and schedule.
+
+29
+00:04:51,155 --> 00:04:59,665
+Up next, a new module. Security services, starting with encryption and secrets, KMS and Secrets Manager. See you there.

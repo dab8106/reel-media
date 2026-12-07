@@ -1,0 +1,115 @@
+1
+00:00:00,600 --> 00:00:04,790
+Three in the morning. One of your servers crashes. Nobody is awake.
+
+2
+00:00:05,090 --> 00:00:15,360
+By the time your team logs in at nine, a new server has already replaced it, joined the load balancer, and served six hours of traffic. Nobody did anything.
+
+3
+00:00:15,660 --> 00:00:23,470
+That isn't luck, and it isn't a script someone wrote at midnight. It's one AWS feature, set up once. Auto Scaling.
+
+4
+00:00:24,270 --> 00:00:25,620
+Auto Scaling.
+
+5
+00:00:25,920 --> 00:00:37,210
+Quick recap. A load balancer spreads traffic over healthy servers in several zones, and health checks find the ones that fail. Now let's make the number of servers take care of itself.
+
+6
+00:00:37,510 --> 00:00:39,760
+So here's the one line to remember.
+
+7
+00:00:40,060 --> 00:00:50,710
+An Auto Scaling group keeps the right number of healthy servers running, across zones. It replaces broken ones, and adds or removes servers as demand changes.
+
+8
+00:00:51,010 --> 00:01:01,040
+It starts with a launch template. The recipe for one server. The AMI, the instance type, the security group, the IAM role, and the user data.
+
+9
+00:01:01,340 --> 00:01:11,970
+Remember user data from earlier? Because every new server sets itself up on first boot, Auto Scaling can create a working server at any moment, with nobody watching.
+
+10
+00:01:12,270 --> 00:01:26,880
+Then you set three numbers. Minimum, desired, and maximum. For ShopKart, a minimum of two, so there's always one per zone. A maximum of ten, so a bug can never launch a hundred servers. And desired is how many run right now.
+
+11
+00:01:27,180 --> 00:01:35,050
+And you tell the group which subnets to use. Pick private subnets in at least two zones, and it spreads servers evenly across them.
+
+12
+00:01:35,350 --> 00:01:45,280
+Now the self-healing. The group checks every server's health. With the load balancer's health checks turned on, a server that stops answering is marked unhealthy.
+
+13
+00:01:45,580 --> 00:01:54,730
+The group terminates it, and launches a fresh one from the template. If a whole zone fails, it launches the replacements in the zones that are still healthy.
+
+14
+00:01:55,030 --> 00:02:09,120
+And scaling. The simplest and best policy is target tracking. You say, keep the average CPU at fifty percent. AWS does the maths, adding servers when CPU rises, and removing them when it falls.
+
+15
+00:02:09,420 --> 00:02:19,970
+You can also scale on a schedule, like more servers every weekday at nine a.m. Or let predictive scaling learn your daily pattern and add servers just before the rush.
+
+16
+00:02:20,270 --> 00:02:30,040
+And one detail. New servers need time to boot and warm up. The warm-up setting stops the group from counting a server that isn't ready yet, and over-reacting.
+
+17
+00:02:30,340 --> 00:02:40,450
+Think of a restaurant manager on a busy night. She keeps at least two cooks in the kitchen, no matter what. When orders pile up, she calls in more, up to the kitchen's limit.
+
+18
+00:02:40,750 --> 00:02:50,100
+If a cook falls sick, she replaces them straight away. And when the rush is over, she sends the extra cooks home, so she isn't paying them to stand around.
+
+19
+00:02:50,400 --> 00:02:52,090
+Okay, pause and think.
+
+20
+00:02:52,390 --> 00:03:03,520
+Your Auto Scaling group has a minimum of two and a maximum of ten. A server's app has frozen, but the server itself is still running. The group doesn't replace it. Why?
+
+21
+00:03:09,820 --> 00:03:22,450
+The group is only using EC2 health checks, which see a running server as healthy. Turn on load balancer health checks for the group, so a server that stops answering on its health path gets replaced.
+
+22
+00:03:22,750 --> 00:03:35,320
+So, the crash at three a.m.? The load balancer's health check caught it, the Auto Scaling group replaced the server, and the new one set itself up with user data. Your team just reads about it in the morning.
+
+23
+00:03:35,620 --> 00:03:49,090
+Exam tip. High availability for a web tier means an Auto Scaling group across at least two Availability Zones, behind a load balancer. For predictable daily peaks, scheduled or predictive scaling.
+
+24
+00:03:49,390 --> 00:03:59,660
+Common mistake. Setting the minimum to one. With one server, a single failure means downtime until the replacement boots. Use at least two, one per zone.
+
+25
+00:03:59,960 --> 00:04:01,385
+Quick recap.
+
+26
+00:04:01,685 --> 00:04:07,915
+One. A launch template is the recipe. User data makes every new server ready on its own.
+
+27
+00:04:08,215 --> 00:04:16,105
+Two. Minimum, desired and maximum, across at least two zones. Load balancer health checks replace broken servers.
+
+28
+00:04:16,405 --> 00:04:23,435
+Three. Target tracking is the simplest scaling policy. Scheduled and predictive scaling handle known peaks.
+
+29
+00:04:23,735 --> 00:04:31,465
+Up next, we leave servers behind, and look at S3, storage for files and objects, at almost any scale. See you there.

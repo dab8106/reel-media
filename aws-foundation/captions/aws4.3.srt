@@ -1,0 +1,119 @@
+1
+00:00:00,600 --> 00:00:08,290
+ShopKart's product images live in an S3 bucket in Mumbai. A customer in Mumbai loads the page instantly.
+
+2
+00:00:08,590 --> 00:00:16,940
+A customer in Dubai waits. A customer in New York waits even longer. Every image, on every page, crosses the world again.
+
+3
+00:00:17,240 --> 00:00:25,210
+The fix is to keep copies close to your users, in hundreds of cities, without running a single server there. That's CloudFront.
+
+4
+00:00:26,010 --> 00:00:27,800
+Serving content fast.
+
+5
+00:00:28,100 --> 00:00:42,150
+Quick recap. S3 stores objects in private buckets, encrypted, with versioning. And remember edge locations, from the very first module? Hundreds of sites that keep copies of content close to users. Now let's use them.
+
+6
+00:00:42,450 --> 00:00:44,700
+So here's the one line to remember.
+
+7
+00:00:45,000 --> 00:00:55,190
+CloudFront is a content delivery network. It caches your content at edge locations around the world, so users get it from nearby, while your bucket stays private.
+
+8
+00:00:55,490 --> 00:01:06,080
+First, the simple option. S3 can host a static website by itself. HTML, CSS, images, no server at all. Great for a landing page.
+
+9
+00:01:06,380 --> 00:01:17,470
+But the S3 website endpoint only speaks HTTP, not HTTPS, and the bucket has to be public. So for real sites, we put CloudFront in front.
+
+10
+00:01:17,770 --> 00:01:30,540
+Here's how CloudFront works. You create a distribution, and point it at an origin, like our S3 bucket. CloudFront gives you a domain name, and you can add your own, like images dot shopkart dot com.
+
+11
+00:01:30,840 --> 00:01:41,210
+The first user in Dubai asks the nearby edge location for an image. It doesn't have it yet, so it fetches it from Mumbai, sends it to the user, and keeps a copy.
+
+12
+00:01:41,510 --> 00:01:49,540
+The next thousand users in Dubai get that copy straight from the edge. Faster pages, and far fewer requests to your bucket.
+
+13
+00:01:49,840 --> 00:02:04,750
+Now, the bucket. It stays private. With origin access control, CloudFront signs every request it sends to S3, and the bucket policy allows only that one distribution. Users can't skip CloudFront and go to the bucket directly.
+
+14
+00:02:05,050 --> 00:02:13,580
+How long does an edge keep a copy? That's the TTL, the time to live. Long for images that never change, short for things that do.
+
+15
+00:02:13,880 --> 00:02:28,470
+A smart habit. Put a version in the file name, like shoe dash forty two dash v two dot jpg. A new version is a new name, so there's nothing old to clear. And when you must, you can invalidate a path, to clear it from every edge.
+
+16
+00:02:28,770 --> 00:02:43,440
+And HTTPS. Attach a free certificate from Certificate Manager. One detail that catches everyone. For CloudFront, the certificate must be created in the North Virginia Region, US East One, wherever your bucket is.
+
+17
+00:02:43,740 --> 00:02:53,330
+CloudFront can also serve dynamic content, like our API, and it adds protection at the edge, with AWS Shield included, and WAF if you want it.
+
+18
+00:02:53,630 --> 00:03:03,260
+Think of a popular book. The publisher's warehouse is in Mumbai. Instead of shipping every copy from there, they keep stock in local bookshops in every city.
+
+19
+00:03:03,560 --> 00:03:15,050
+Readers just walk to the nearest shop. And only when a shop runs out does it order again from Mumbai. The warehouse is your S3 bucket. The bookshops are CloudFront's edge locations.
+
+20
+00:03:15,350 --> 00:03:17,040
+Okay, pause and think.
+
+21
+00:03:17,340 --> 00:03:25,730
+You put CloudFront in front of your S3 images, but people can still open the images through the bucket's own URL. What did you miss?
+
+22
+00:03:32,030 --> 00:03:44,580
+Origin access control, and a private bucket. Turn off public access to the bucket, and give it a bucket policy that allows only your CloudFront distribution. Then the only way in is through CloudFront.
+
+23
+00:03:44,880 --> 00:03:57,590
+So, the customers in Dubai and New York? Now they get every image from an edge location in their own city. Only the very first request travels to Mumbai, and the bucket stays private the whole time.
+
+24
+00:03:57,890 --> 00:04:10,800
+Exam tip. Global users, static content, lower latency, and less load on the origin means CloudFront. Keeping an S3 origin private behind CloudFront means origin access control.
+
+25
+00:04:11,100 --> 00:04:20,210
+Common mistake. Creating the CloudFront certificate in your own Region, like Mumbai. CloudFront only uses certificates from US East One.
+
+26
+00:04:20,510 --> 00:04:21,935
+Quick recap.
+
+27
+00:04:22,235 --> 00:04:29,665
+One. S3 can host a static site, but only over HTTP from a public bucket. Put CloudFront in front.
+
+28
+00:04:29,965 --> 00:04:36,015
+Two. CloudFront caches at edge locations. Origin access control keeps the bucket private.
+
+29
+00:04:36,315 --> 00:04:43,005
+Three. Use TTLs and versioned file names. The CloudFront certificate lives in US East One.
+
+30
+00:04:43,305 --> 00:04:54,595
+Up next, a new module. Databases on AWS, starting with Amazon RDS. Managed databases, Multi-AZ, read replicas and backups. See you there.

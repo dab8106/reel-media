@@ -1,0 +1,123 @@
+1
+00:00:00,600 --> 00:00:13,170
+A startup ran its database on an EC2 server, with the data on a super fast local disk. One evening, AWS retired the underlying hardware, and the server moved to a new host.
+
+2
+00:00:13,470 --> 00:00:18,240
+When it came back, the disk was empty. Every order, every customer. Gone.
+
+3
+00:00:18,540 --> 00:00:27,310
+Nothing was broken. They had simply used the wrong kind of storage. Today, you'll know exactly which disk keeps your data, and which one forgets it.
+
+4
+00:00:28,110 --> 00:00:29,720
+Storage for servers.
+
+5
+00:00:30,020 --> 00:00:43,590
+Quick recap. An EC2 instance is a virtual server. The instance type sets its size, the AMI sets its starting disk, and user data sets it up on first boot. Now, where does the server keep its data?
+
+6
+00:00:43,890 --> 00:00:46,140
+So here's the one line to remember.
+
+7
+00:00:46,440 --> 00:00:59,430
+EBS is a network disk that keeps your data when the server stops. Instance store is a local disk that forgets. And EFS is a shared file system that many servers can use at once.
+
+8
+00:00:59,730 --> 00:01:10,740
+Let's start with EBS, Elastic Block Store. It's the normal disk for EC2. It's attached over the network, so it survives stops, restarts, and moves to new hardware.
+
+9
+00:01:11,040 --> 00:01:23,270
+Two rules to remember. An EBS volume lives in one Availability Zone, and only servers in that zone can attach it. And usually, one volume attaches to one server at a time.
+
+10
+00:01:23,570 --> 00:01:38,420
+EBS comes in a few types. gp3 is the general purpose SSD, and your default. It gives three thousand IOPS and one hundred and twenty five megabytes per second as a baseline, and you can raise either one separately.
+
+11
+00:01:38,720 --> 00:01:51,730
+io2 is for databases that need very high, guaranteed performance. And there are two hard disk types, st1 for big streaming reads like logs, and sc1, the cheapest, for cold data.
+
+12
+00:01:52,030 --> 00:01:59,500
+Now backups. An EBS snapshot is a point-in-time copy of a volume, stored in S3 behind the scenes.
+
+13
+00:01:59,800 --> 00:02:14,310
+Snapshots are incremental. The first one copies everything, and later ones only copy what changed. You can copy a snapshot to another Region, and create a new volume from it, in any zone. That's how you move a disk between zones.
+
+14
+00:02:14,610 --> 00:02:25,100
+And turn on encryption. With EBS encryption, the volume, its snapshots, and the data moving to the server are all encrypted, with almost no performance cost.
+
+15
+00:02:25,400 --> 00:02:32,910
+Now the disk that forgets. Instance store is physically attached to the host. It's very fast, and included in the price.
+
+16
+00:02:33,210 --> 00:02:45,000
+But if the instance stops, or the hardware fails, the data is gone. Use it only for things you can lose. Caches, scratch files, temporary buffers. Never for your only copy of anything.
+
+17
+00:02:45,300 --> 00:02:53,950
+And finally, EFS, the Elastic File System. A shared network folder, using the NFS protocol, for Linux servers.
+
+18
+00:02:54,250 --> 00:03:07,960
+Many servers, across many zones, can read and write the same files at the same time. It grows and shrinks automatically, and you pay for what you store. Great for shared uploads, or content that every server needs.
+
+19
+00:03:08,260 --> 00:03:13,910
+Think of an office. Instance store is the whiteboard. Quick to use, wiped clean every evening.
+
+20
+00:03:14,210 --> 00:03:23,620
+EBS is your own locked cabinet, at your own desk. And EFS is the shared filing room that the whole team can open at the same time.
+
+21
+00:03:23,920 --> 00:03:25,630
+Okay, pause and think.
+
+22
+00:03:25,930 --> 00:03:33,880
+Three web servers, in three zones, must all read and write the same uploaded product images. Which storage do you use?
+
+23
+00:03:40,180 --> 00:03:56,450
+EFS. An EBS volume lives in one zone and attaches to one server. Instance store forgets. EFS is shared across servers and zones, at the same time. And later in the course, we'll see S3 is often even better for images.
+
+24
+00:03:56,750 --> 00:04:09,200
+So, the startup that lost every order? With the database on an EBS volume, it would have come back with all its data. And with daily snapshots, even a deleted volume could be restored in minutes.
+
+25
+00:04:09,500 --> 00:04:23,270
+Exam tip. Shared file storage for many Linux instances means EFS. Highest IOPS for a database means io2. Moving a volume to another zone means snapshot, then a new volume in the new zone.
+
+26
+00:04:23,570 --> 00:04:31,700
+Common mistake. Keeping important data on instance store, because it's fast and free. Fast and free, until the instance stops.
+
+27
+00:04:32,000 --> 00:04:33,425
+Quick recap.
+
+28
+00:04:33,725 --> 00:04:40,535
+One. EBS is the normal disk. It keeps data, lives in one zone, and gp3 is the default.
+
+29
+00:04:40,835 --> 00:04:46,005
+Two. Snapshots back up volumes, and let you move them to other zones and Regions.
+
+30
+00:04:46,305 --> 00:04:51,795
+Three. Instance store forgets. EFS is shared by many servers across zones.
+
+31
+00:04:52,095 --> 00:05:00,845
+Up next, load balancing. The Application Load Balancer, the Network Load Balancer, health checks, and HTTPS. See you there.

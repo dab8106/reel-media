@@ -1,0 +1,127 @@
+1
+00:00:00,600 --> 00:00:10,710
+Two teams run the same app on AWS. One pays forty thousand rupees a month. The other pays eleven thousand. Same traffic, same app.
+
+2
+00:00:11,010 --> 00:00:18,380
+The difference? One team picked a server size by guessing. The other read three letters and a number, and chose the right one.
+
+3
+00:00:18,680 --> 00:00:25,330
+Today you'll learn to read those letters, and launch a server that sets itself up, with no manual steps at all.
+
+4
+00:00:26,130 --> 00:00:27,700
+EC2 in depth.
+
+5
+00:00:28,000 --> 00:00:40,010
+Quick recap. We built a VPC with public and private subnets, routes, and two firewalls. Now let's put a server inside it. On AWS, a server is an EC2 instance.
+
+6
+00:00:40,310 --> 00:00:42,560
+So here's the one line to remember.
+
+7
+00:00:42,860 --> 00:00:54,150
+An EC2 instance is a virtual server. You choose its size with an instance type, its starting software with an AMI, and what it does on first boot with user data.
+
+8
+00:00:54,450 --> 00:00:58,280
+Let's read an instance type. Take m seven g dot large.
+
+9
+00:00:58,580 --> 00:01:12,630
+The first letter is the family. The number is the generation, and newer is usually faster and cheaper. Letters after the number are extras. Here, g means AWS's own Graviton processor. And large is the size.
+
+10
+00:01:12,930 --> 00:01:22,960
+Each size up doubles the CPU and memory, and roughly doubles the price. So picking one size too big, on twenty servers, doubles a big part of your bill.
+
+11
+00:01:23,260 --> 00:01:32,970
+Now the families. M is general purpose, a balanced start for most apps. C is compute optimized, for CPU-heavy work like video encoding.
+
+12
+00:01:33,270 --> 00:01:44,680
+R is memory optimized, for databases and caches. I is storage optimized, with very fast local disks. And P and G have GPUs, for machine learning and graphics.
+
+13
+00:01:44,980 --> 00:01:57,810
+And T is burstable. It gives you a small baseline of CPU, and builds up credits when idle, to burst when busy. Perfect for small sites and test servers. Not for servers that run hot all day.
+
+14
+00:01:58,110 --> 00:02:07,400
+Next, the AMI, the Amazon Machine Image. It's the starting disk of your server. The operating system, and anything already installed.
+
+15
+00:02:07,700 --> 00:02:20,990
+You can use AWS's images, like Amazon Linux or Ubuntu, buy one from the Marketplace, or create your own from a server you've already set up. AMIs belong to a Region, but you can copy them to others.
+
+16
+00:02:21,290 --> 00:02:32,660
+Then, how do you get in? The classic way is an SSH key pair. AWS keeps the public key on the server, and you keep the private key file. Lose it, and you're locked out.
+
+17
+00:02:32,960 --> 00:02:45,010
+The better way is Session Manager. The server needs an IAM role with the Session Manager permissions, and nothing else. No key, no open port twenty two. That's what we'll use in our labs.
+
+18
+00:02:45,310 --> 00:02:52,680
+And finally, user data. A script you give the server at launch. It runs once, as root, on the very first boot.
+
+19
+00:02:52,980 --> 00:03:05,770
+For ShopKart, the user data installs Docker, pulls our image, and starts the API. Launch the server, wait a minute, and it's serving traffic. No manual steps, and every server comes out identical.
+
+20
+00:03:06,070 --> 00:03:16,980
+Think of buying a new laptop for an employee. The instance type is the model and specs you order. The AMI is the standard company image IT installs on it.
+
+21
+00:03:17,280 --> 00:03:25,930
+And user data is the setup checklist that runs on the first day, so the laptop is ready to work before the employee even logs in.
+
+22
+00:03:26,230 --> 00:03:27,940
+Okay, pause and think.
+
+23
+00:03:28,240 --> 00:03:37,970
+Your API server runs at ninety percent CPU all day, on a t3 instance, and it keeps slowing down in the afternoon. What's wrong?
+
+24
+00:03:44,270 --> 00:03:57,240
+It's running out of CPU credits. T instances are burstable. They're built for low average use with short bursts. A server that's busy all day needs a fixed-performance family, like M or C.
+
+25
+00:03:57,540 --> 00:04:08,250
+So, forty thousand rupees or eleven thousand? Read the family, pick the newest generation, and start one size smaller. Then measure, and grow only if you need to.
+
+26
+00:04:08,550 --> 00:04:21,520
+Exam tip. Scripts that must run when an instance first starts, means user data. Information about the instance itself, like its ID or its role credentials, comes from the instance metadata service.
+
+27
+00:04:21,820 --> 00:04:29,990
+Common mistake. Choosing a T instance for a server that's busy all day. When the credits run out, performance drops to the baseline.
+
+28
+00:04:30,290 --> 00:04:31,715
+Quick recap.
+
+29
+00:04:32,015 --> 00:04:38,525
+One. The instance type is family, generation, extras and size. Each size up doubles the price.
+
+30
+00:04:38,825 --> 00:04:44,355
+Two. The AMI is the starting disk. Session Manager beats SSH keys.
+
+31
+00:04:44,655 --> 00:04:50,645
+Three. User data runs once on first boot, so every server sets itself up the same way.
+
+32
+00:04:50,945 --> 00:05:00,195
+Up next, storage for servers. EBS volumes, snapshots, instance store, and EFS, a disk many servers can share. See you there.

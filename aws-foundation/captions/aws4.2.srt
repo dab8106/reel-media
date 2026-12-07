@@ -1,0 +1,119 @@
+1
+00:00:00,600 --> 00:00:09,850
+Search the news for S3 data leak, and you'll find story after story. Voter records. Hospital files. Millions of customer records.
+
+2
+00:00:10,150 --> 00:00:18,820
+In almost every case, S3 itself wasn't hacked. Someone made a bucket public, or wrote a policy that allowed everyone, and didn't notice.
+
+3
+00:00:19,120 --> 00:00:27,290
+Today you'll learn the layers that make that mistake very hard to make, and the ones that save you when someone deletes something by accident.
+
+4
+00:00:28,090 --> 00:00:29,700
+S3 security.
+
+5
+00:00:30,000 --> 00:00:41,330
+Quick recap. S3 stores objects in buckets, in storage classes that trade price for access speed, with lifecycle rules doing the moving. Now let's lock those buckets down.
+
+6
+00:00:41,630 --> 00:00:43,880
+So here's the one line to remember.
+
+7
+00:00:44,180 --> 00:00:53,030
+Keep buckets private, give access with IAM and bucket policies, encrypt everything, and use versioning so a mistake can be undone.
+
+8
+00:00:53,330 --> 00:01:06,100
+Layer one, Block Public Access. It's a set of switches that override everything else, and block any attempt to make data public. On new buckets, it's on by default. Leave it on, at the account level too.
+
+9
+00:01:06,400 --> 00:01:18,170
+And on new buckets, ACLs, the old per-object permissions, are turned off. The bucket owner owns every object, and access is controlled only by policies. Simpler, and safer.
+
+10
+00:01:18,470 --> 00:01:26,740
+Layer two, policies. Your app's IAM role says what the app can do. A bucket policy sits on the bucket, and says who can use it.
+
+11
+00:01:27,040 --> 00:01:40,150
+Bucket policies are great for rules about the bucket itself. Allow another account to read. Allow only requests from our VPC endpoint. Or deny any request that isn't using HTTPS.
+
+12
+00:01:40,450 --> 00:01:51,540
+Layer three, encryption. Every new object in S3 is now encrypted at rest automatically, with keys S3 manages. That's called SSE S3.
+
+13
+00:01:51,840 --> 00:02:05,150
+If you need control over the key, and a record of every time it's used, choose SSE KMS, with a key in AWS Key Management Service. And in transit, require HTTPS.
+
+14
+00:02:05,450 --> 00:02:11,175
+Now, how does a customer download their own invoice from a private bucket? With a presigned URL.
+
+15
+00:02:11,475 --> 00:02:25,905
+Your app, which has permission, signs a link for one object, valid for a short time, like five minutes. Anyone with that link can download that one file, until it expires. No public bucket needed. It works for uploads too.
+
+16
+00:02:26,205 --> 00:02:40,215
+Layer four, protection against mistakes. Turn on versioning, and S3 keeps every version of every object. Overwrite a file, and the old one is still there. Delete it, and S3 just adds a delete marker you can remove.
+
+17
+00:02:40,515 --> 00:02:53,525
+For records that must never change, like financial data, there's Object Lock. Write once, read many. In compliance mode, nobody can delete the object before its retention date. Not even the root user.
+
+18
+00:02:53,825 --> 00:03:07,075
+Think of a bank locker room. Block Public Access is the main door that never opens to the street. The bucket policy is the list of who may enter the room. Encryption is the locked box inside each locker.
+
+19
+00:03:07,375 --> 00:03:18,725
+A presigned URL is a one-time visitor pass that expires in five minutes. And Object Lock is the box with a timer that can't be opened before a date, by anyone.
+
+20
+00:03:19,025 --> 00:03:20,735
+Okay, pause and think.
+
+21
+00:03:21,035 --> 00:03:28,925
+A developer runs a script that overwrites every product image with a blank file. Versioning is on. Is the data lost?
+
+22
+00:03:35,225 --> 00:03:47,235
+No. With versioning, every overwrite creates a new version, and the old versions are still there. You restore the previous version of each object. Without versioning, those images would be gone.
+
+23
+00:03:47,535 --> 00:04:00,445
+So, those leaks in the news? With Block Public Access on, making a bucket public simply fails. Customers get presigned links instead. And if someone deletes or overwrites data, versioning brings it back.
+
+24
+00:04:00,745 --> 00:04:18,055
+Exam tip. Temporary access to a private object for one user means a presigned URL. Data that must never be deleted or changed for a period means Object Lock in compliance mode. Protection against accidental deletes means versioning, plus MFA delete.
+
+25
+00:04:18,355 --> 00:04:26,605
+Common mistake. Making a bucket public so customers can download their files. Keep it private and hand out presigned URLs.
+
+26
+00:04:26,905 --> 00:04:28,330
+Quick recap.
+
+27
+00:04:28,630 --> 00:04:34,720
+One. Block Public Access stays on. ACLs are off, and policies control access.
+
+28
+00:04:35,020 --> 00:04:41,590
+Two. Everything is encrypted at rest. Use KMS keys when you need control and an audit trail.
+
+29
+00:04:41,890 --> 00:04:48,080
+Three. Presigned URLs share safely. Versioning and Object Lock protect against mistakes.
+
+30
+00:04:48,380 --> 00:04:57,230
+Up next, serving content fast. Static websites on S3, and CloudFront, the content delivery network in front of it. See you there.

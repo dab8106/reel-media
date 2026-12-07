@@ -1,0 +1,119 @@
+1
+00:00:00,600 --> 00:00:06,590
+Werner Vogels, Amazon's CTO, has a famous line. Everything fails, all the time.
+
+2
+00:00:06,890 --> 00:00:16,480
+Disks fail. Zones go dark. Someone deletes the wrong thing. A whole Region can have a bad day. The question was never if. It's how much it hurts when it does.
+
+3
+00:00:16,780 --> 00:00:27,470
+In this final lesson, we turn everything we've learned into a plan. How much failure can ShopKart survive, at what cost? And how do the best teams check their designs?
+
+4
+00:00:28,270 --> 00:00:29,920
+Designing for failure.
+
+5
+00:00:30,220 --> 00:00:43,250
+Quick recap. We've built ShopKart across two zones, with Auto Scaling, Multi-AZ databases, backups, monitoring, security and cost controls. Now let's step back, and plan for the bigger failures.
+
+6
+00:00:43,550 --> 00:00:45,800
+So here's the one line to remember.
+
+7
+00:00:46,100 --> 00:00:57,530
+Disaster recovery is chosen by two numbers. RPO, how much data you can afford to lose. And RTO, how long you can afford to be down. Smaller numbers cost more.
+
+8
+00:00:57,830 --> 00:01:10,360
+RPO, the recovery point objective. If your last backup was at midnight, and disaster strikes at six p.m., you lose eighteen hours of orders. Your RPO is eighteen hours.
+
+9
+00:01:10,660 --> 00:01:22,850
+RTO, the recovery time objective. If it takes four hours to rebuild and restore, your RTO is four hours. Ask the business both numbers first. Then pick the strategy.
+
+10
+00:01:23,150 --> 00:01:40,060
+There are four classic strategies, from cheapest to most expensive. One. Backup and restore. Copy backups and snapshots to another Region. In a disaster, rebuild everything from code, and restore the data. Cheapest, but RPO and RTO are in hours.
+
+11
+00:01:40,360 --> 00:01:53,010
+Two. Pilot light. The core data is already replicated to the second Region, like a database replica, but the servers are switched off. In a disaster, you start them up. Recovery takes tens of minutes.
+
+12
+00:01:53,310 --> 00:02:03,500
+Three. Warm standby. A smaller, fully working copy runs all the time in the second Region. In a disaster, you scale it up and switch traffic. Minutes.
+
+13
+00:02:03,800 --> 00:02:14,550
+Four. Multi-site, active-active. Both Regions serve real users all the time. If one fails, the other carries on. Near zero downtime, and the highest cost.
+
+14
+00:02:14,850 --> 00:02:32,160
+And remember the tools we've met. Infrastructure as code to rebuild fast. Aurora Global Database and DynamoDB global tables for replicated data. Route 53 failover routing to switch traffic. And test the plan. A DR plan you've never tried is just a hope.
+
+15
+00:02:32,460 --> 00:02:41,330
+Finally, how do the best teams check their designs? With the AWS Well-Architected Framework. Six pillars, six sets of questions.
+
+16
+00:02:41,630 --> 00:02:56,660
+Operational excellence, running and improving the system. Security. Reliability, recovering from failure. Performance efficiency, using the right resources. Cost optimization. And sustainability, using less energy and hardware.
+
+17
+00:02:56,960 --> 00:03:07,850
+The free Well-Architected Tool in the console walks you through the questions for your workload, and gives you a list of risks to fix. We'll use it in the capstone, to review ShopKart.
+
+18
+00:03:08,150 --> 00:03:20,060
+Think of protecting your family's documents. Backup and restore is photocopies kept at a relative's house. Pilot light is having the copies and a spare key ready, but the second house is locked up.
+
+19
+00:03:20,360 --> 00:03:29,850
+Warm standby is a small second home, already furnished. And multi-site is living in two homes at once, so losing one barely changes your day.
+
+20
+00:03:30,150 --> 00:03:31,860
+Okay, pause and think.
+
+21
+00:03:32,160 --> 00:03:43,650
+The business says ShopKart can lose at most a few minutes of orders, and must be back within about thirty minutes if the Mumbai Region fails. But the budget is limited. Which strategy fits?
+
+22
+00:03:49,950 --> 00:04:05,640
+Pilot light, or a small warm standby. Replicate the data continuously, for a small RPO, and keep the servers off or tiny in the second Region, ready to scale. Backup and restore would take hours, and multi-site would cost far more than needed.
+
+23
+00:04:05,940 --> 00:04:21,590
+So, everything fails, all the time. Now you know how to decide how much that hurts. Ask for the RPO and RTO, choose the strategy that fits the budget, test it, and review the whole design against the six pillars. That's thinking like an architect.
+
+24
+00:04:21,890 --> 00:04:39,560
+Exam tip. Read the RPO, the RTO and the cost limit in the question. Hours and lowest cost means backup and restore. Minimal core running means pilot light. A scaled-down full copy means warm standby. Near-zero downtime means multi-site active-active.
+
+25
+00:04:39,860 --> 00:04:49,310
+Common mistake. Writing a disaster recovery plan, and never testing it. Run a recovery drill, at least once a year, and time it against your RTO.
+
+26
+00:04:49,610 --> 00:04:51,035
+Quick recap.
+
+27
+00:04:51,335 --> 00:04:58,565
+One. RPO is how much data you can lose. RTO is how long you can be down. Ask the business first.
+
+28
+00:04:58,865 --> 00:05:06,155
+Two. Backup and restore, pilot light, warm standby, multi-site. Each step costs more and recovers faster.
+
+29
+00:05:06,455 --> 00:05:11,825
+Three. The Well-Architected Framework's six pillars, and the free tool, check any design.
+
+30
+00:05:12,125 --> 00:05:19,295
+Up next, the capstone project. ShopKart, deployed three ways, and your own architecture decision. See you there.

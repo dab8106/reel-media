@@ -1,0 +1,119 @@
+1
+00:00:00,600 --> 00:00:10,670
+A developer copies the production database password into a config file, just for a quick test. Six months later, that file is in a public repository.
+
+2
+00:00:10,970 --> 00:00:18,140
+Changing the password now means updating twelve services, at the same time, without downtime. So nobody does it.
+
+3
+00:00:18,440 --> 00:00:28,730
+Two AWS services make this whole class of problem go away. One manages your encryption keys. The other manages your secrets, and changes them for you.
+
+4
+00:00:29,530 --> 00:00:31,260
+Encryption and secrets.
+
+5
+00:00:31,560 --> 00:00:48,250
+Quick recap. We've seen encryption switched on in several places. EBS volumes, S3 buckets, RDS databases. And Parameter Store can hold secrets as SecureString. Now let's look at the keys behind all of that, and at secrets that rotate themselves.
+
+6
+00:00:48,550 --> 00:00:50,800
+So here's the one line to remember.
+
+7
+00:00:51,100 --> 00:01:04,670
+KMS creates and protects encryption keys, and controls who can use them. Secrets Manager stores secrets like database passwords, hands them to apps through IAM, and rotates them automatically.
+
+8
+00:01:04,970 --> 00:01:15,680
+KMS, the Key Management Service. A KMS key never leaves KMS unencrypted. Your app doesn't get the key. It asks KMS to use it.
+
+9
+00:01:15,980 --> 00:01:32,710
+For large data, KMS uses envelope encryption. It gives you a data key to encrypt the data. Then the data key itself is encrypted with the KMS key, and stored next to the data. Services like S3 and EBS do all of this for you.
+
+10
+00:01:33,010 --> 00:01:39,220
+And every use of a key is recorded in CloudTrail. So you know exactly who decrypted what, and when.
+
+11
+00:01:39,520 --> 00:01:53,450
+There are three kinds of keys. AWS owned keys, which AWS uses behind the scenes, and you never see. AWS managed keys, created for a service in your account, like aws slash s3.
+
+12
+00:01:53,750 --> 00:02:06,840
+And customer managed keys, which you create. Only these give you full control. You write the key policy, you decide who can use it, you can turn on automatic rotation, disable it, or share it with another account.
+
+13
+00:02:07,140 --> 00:02:21,150
+Here's an important detail. Access to a KMS key needs the key policy to allow it. IAM permissions alone are not always enough. If a role gets access denied on encrypted data, check the key policy.
+
+14
+00:02:21,450 --> 00:02:35,880
+Now Secrets Manager. You store the database password there, once. Your app's IAM role allows it to read that one secret, and the app fetches it at start-up. No password in code, config files, or environment variables.
+
+15
+00:02:36,180 --> 00:02:50,350
+And rotation. Secrets Manager can change the password on a schedule, like every thirty days, updating both the database and the stored secret. For RDS, this is built in. Apps simply fetch the latest value.
+
+16
+00:02:50,650 --> 00:02:59,580
+It costs a little per secret per month. Parameter Store is free for plain configuration. Choose Secrets Manager when you need rotation.
+
+17
+00:02:59,880 --> 00:03:16,230
+And encryption in transit. Use TLS everywhere. HTTPS on load balancers and CloudFront with free certificates from ACM, TLS connections to the database, and bucket policies that deny any request without HTTPS.
+
+18
+00:03:16,530 --> 00:03:26,400
+Think of a bank. KMS is the vault that holds the master keys, and keeps a register of every time a key is used. Nobody carries the master key out.
+
+19
+00:03:26,700 --> 00:03:35,710
+Secrets Manager is the locker that changes its own combination every month, and only tells the new combination to people on the approved list.
+
+20
+00:03:36,010 --> 00:03:37,700
+Okay, pause and think.
+
+21
+00:03:38,000 --> 00:03:50,370
+Your app's role has permission to read an S3 bucket, but downloads of encrypted files fail with access denied. The files use a customer managed KMS key. What's missing?
+
+22
+00:03:56,670 --> 00:04:11,340
+Permission to use the KMS key. Reading the encrypted object means calling KMS decrypt, so the role needs kms colon decrypt, and the key policy must allow it. S3 permission alone isn't enough.
+
+23
+00:04:11,640 --> 00:04:24,450
+So, the password in a public repository? With Secrets Manager, it was never in a file to begin with. Apps fetch it with their role, and it rotates every thirty days. Even a leaked copy stops working soon.
+
+24
+00:04:24,750 --> 00:04:41,280
+Exam tip. Automatic rotation of database credentials means Secrets Manager. Control over who can use an encryption key, with an audit trail, means a customer managed KMS key. Plain configuration values at no cost means Parameter Store.
+
+25
+00:04:41,580 --> 00:04:51,330
+Common mistake. Granting IAM permissions to a KMS key and forgetting the key policy, or the other way round. Both have to allow the action.
+
+26
+00:04:51,630 --> 00:04:53,055
+Quick recap.
+
+27
+00:04:53,355 --> 00:05:01,225
+One. KMS keys never leave KMS. Envelope encryption protects large data, and every use is logged.
+
+28
+00:05:01,525 --> 00:05:05,895
+Two. Customer managed keys give full control, through the key policy.
+
+29
+00:05:06,195 --> 00:05:13,005
+Three. Secrets Manager stores and rotates secrets. And use TLS everywhere for data in transit.
+
+30
+00:05:13,305 --> 00:05:19,375
+Up next, protecting the edge. AWS WAF, Shield, and Firewall Manager. See you there.

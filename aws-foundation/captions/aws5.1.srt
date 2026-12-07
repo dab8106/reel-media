@@ -1,0 +1,123 @@
+1
+00:00:00,600 --> 00:00:09,050
+Friday, four p.m. A developer runs a delete query on production, and forgets the where clause. Every order in the table is gone.
+
+2
+00:00:09,350 --> 00:00:15,340
+On a database you run yourself, that's a very long weekend, if you even have a recent backup.
+
+3
+00:00:15,640 --> 00:00:25,210
+On Amazon RDS, the fix takes about fifteen minutes. You restore the database to three fifty nine p.m. Let's see how that's possible.
+
+4
+00:00:26,010 --> 00:00:27,700
+Amazon R D S.
+
+5
+00:00:28,000 --> 00:00:44,730
+Quick recap. ShopKart runs on EC2 servers behind a load balancer, across two zones, with Auto Scaling. But the servers are stateless. The orders, the customers, the products, all live in a database. Let's put that database on AWS properly.
+
+6
+00:00:45,030 --> 00:00:47,280
+So here's the one line to remember.
+
+7
+00:00:47,580 --> 00:00:59,690
+Amazon RDS runs a relational database for you. AWS handles the servers, patching, backups and failover. You handle the schema, the queries and who can connect.
+
+8
+00:00:59,990 --> 00:01:13,760
+RDS supports the engines you already know. PostgreSQL, MySQL, MariaDB, Oracle, SQL Server, and IBM Db2. And Aurora, AWS's own engine, which gets its own lesson.
+
+9
+00:01:14,060 --> 00:01:27,650
+You pick an instance class, like db dot t4g dot micro for testing, or db dot r7g for memory-hungry production. And EBS storage, which can grow automatically when it fills up.
+
+10
+00:01:27,950 --> 00:01:36,560
+What you don't get is the server itself. No SSH, no operating system access. That's the trade. Less control, much less work.
+
+11
+00:01:36,860 --> 00:01:50,510
+Now, high availability. Turn on Multi-AZ, and RDS keeps a standby copy of your database in a second Availability Zone. Every write is copied to the standby synchronously, before it's confirmed.
+
+12
+00:01:50,810 --> 00:02:03,720
+If the primary fails, or its zone goes down, RDS fails over to the standby automatically, usually in one to two minutes. Your app keeps using the same endpoint name. It just reconnects.
+
+13
+00:02:04,020 --> 00:02:12,330
+One important detail. The classic standby is not for reading. It just waits. It's there for availability, not for performance.
+
+14
+00:02:12,630 --> 00:02:21,260
+For performance, you use read replicas. They're copies that apps can read from, kept up to date asynchronously, so they can be a little behind.
+
+15
+00:02:21,560 --> 00:02:36,250
+Send heavy reports and analytics to a replica, and keep the primary free for orders. You can have up to fifteen replicas, even in other Regions. And a replica can be promoted to a standalone database, which is handy for disaster recovery.
+
+16
+00:02:36,550 --> 00:02:49,660
+And backups, the thing that saves the Friday afternoon. RDS takes a daily snapshot, and saves the transaction logs every few minutes. You choose how long to keep them, up to thirty five days.
+
+17
+00:02:49,960 --> 00:02:59,990
+With those two together, you can restore to any second in that window. That's point-in-time recovery. It creates a new database, at exactly the moment you choose.
+
+18
+00:03:00,290 --> 00:03:06,380
+And you can take manual snapshots too, before a risky change. Those stay until you delete them.
+
+19
+00:03:06,680 --> 00:03:14,070
+Think of renting a fully serviced flat, instead of building your own house. You still decide the furniture and who gets a key.
+
+20
+00:03:14,370 --> 00:03:27,260
+But the building has a backup generator, Multi-AZ. Extra rooms for guests to read in, replicas. And CCTV that records everything, so you can rewind to any minute. That's point-in-time recovery.
+
+21
+00:03:27,560 --> 00:03:29,250
+Okay, pause and think.
+
+22
+00:03:29,550 --> 00:03:39,320
+ShopKart's reporting dashboard runs heavy queries every hour, and checkout slows down whenever it runs. Multi-AZ is already on. What do you add?
+
+23
+00:03:45,620 --> 00:03:57,630
+A read replica, and point the dashboard at it. Multi-AZ gives you a standby for failover, but the classic standby doesn't serve reads. A replica takes the reporting load off the primary.
+
+24
+00:03:57,930 --> 00:04:09,000
+So, the Friday delete? With point-in-time recovery, you restore a new database at three fifty nine p.m., check the orders are there, and point the app at it. Weekend saved.
+
+25
+00:04:09,300 --> 00:04:24,350
+Exam tip. Survive an Availability Zone failure with automatic failover means Multi-AZ. Improve read performance means read replicas. Recover from accidental deletion to a specific time means point-in-time recovery.
+
+26
+00:04:24,650 --> 00:04:35,900
+Common mistake. Thinking Multi-AZ makes reads faster. The classic standby takes no traffic at all. Multi-AZ is about availability. Replicas are about performance.
+
+27
+00:04:36,200 --> 00:04:37,625
+Quick recap.
+
+28
+00:04:37,925 --> 00:04:44,055
+One. RDS runs the database for you. No server to manage, but no SSH either.
+
+29
+00:04:44,355 --> 00:04:51,565
+Two. Multi-AZ is a synchronous standby for failover. Read replicas are asynchronous copies for reads.
+
+30
+00:04:51,865 --> 00:04:57,235
+Three. Automated backups give point-in-time recovery for up to thirty five days.
+
+31
+00:04:57,535 --> 00:05:05,185
+Up next, Amazon Aurora. What's different about AWS's own database engine, and when it's worth it. See you there.

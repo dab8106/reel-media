@@ -1,0 +1,119 @@
+1
+00:00:00,600 --> 00:00:13,490
+ShopKart's home page runs the same eight database queries for every visitor. Top products, today's deals, categories. Ten thousand visitors an hour means eighty thousand identical queries.
+
+2
+00:00:13,790 --> 00:00:21,000
+The database is working hard, answering the same question again and again, and the page still takes a second to load.
+
+3
+00:00:21,300 --> 00:00:28,850
+The fix is to remember the answer for a while. That's a cache. And it's one of the cheapest speed-ups in all of architecture.
+
+4
+00:00:29,650 --> 00:00:32,000
+Caching, and choosing the right database.
+
+5
+00:00:32,300 --> 00:00:45,350
+Quick recap. RDS and Aurora are relational. DynamoDB is key-value, at any scale. Each one is good at a different job. Now let's add a layer in front of them, and then put all the choices on one map.
+
+6
+00:00:45,650 --> 00:00:47,900
+So here's the one line to remember.
+
+7
+00:00:48,200 --> 00:00:59,810
+A cache keeps frequently used answers in memory, so most requests never reach the database. On AWS, that's ElastiCache, with Valkey, Redis OSS or Memcached.
+
+8
+00:01:00,110 --> 00:01:08,080
+ElastiCache gives you a managed in-memory store. Reads take well under a millisecond, because everything lives in RAM.
+
+9
+00:01:08,380 --> 00:01:23,590
+Valkey and Redis OSS give you rich data types, replication across zones, automatic failover and backups. Memcached is simpler, a plain multi-threaded cache, with no persistence. For most apps today, choose Valkey or Redis.
+
+10
+00:01:23,890 --> 00:01:31,660
+There's also a serverless option, where you don't choose any node sizes. It scales with your traffic, and you pay for what you use.
+
+11
+00:01:31,960 --> 00:01:42,510
+How does the app use it? The most common pattern is lazy loading, also called cache-aside. The app asks the cache first. If the answer is there, that's a hit, and we're done.
+
+12
+00:01:42,810 --> 00:01:52,600
+If not, it's a miss. The app reads from the database, and writes the answer into the cache, with an expiry time, like five minutes. The next request is a hit.
+
+13
+00:01:52,900 --> 00:02:02,750
+The other pattern is write-through. Every time the app writes to the database, it updates the cache too. The cache is never stale, but you store things nobody may read.
+
+14
+00:02:03,050 --> 00:02:11,080
+And caches are perfect for session data. Logged-in users, shopping carts. That's exactly where ShopKart's cart will live.
+
+15
+00:02:11,380 --> 00:02:18,690
+Now, the map. AWS calls this purpose-built databases. Pick by the shape of your data, and your questions.
+
+16
+00:02:18,990 --> 00:02:33,160
+Related data with joins and transactions, use RDS or Aurora. Key-value at huge scale, DynamoDB. Repeated reads and sessions, ElastiCache. Big analytics over billions of rows, Redshift.
+
+17
+00:02:33,460 --> 00:02:44,170
+Documents in JSON, DocumentDB. Relationships like friends of friends, Neptune, a graph database. And measurements over time, like sensor readings, Timestream.
+
+18
+00:02:44,470 --> 00:02:53,980
+Think of a kitchen during dinner service. The cache is the counter next to the stove, with the most used spices. The database is the store room at the back.
+
+19
+00:02:54,280 --> 00:03:05,070
+The cook doesn't walk to the store room for salt every single time. She keeps it on the counter. And when the counter runs out, she refills it from the store room. That's lazy loading.
+
+20
+00:03:05,370 --> 00:03:07,080
+Okay, pause and think.
+
+21
+00:03:07,380 --> 00:03:17,370
+You add a cache with lazy loading, and a product's price changes in the database. Customers still see the old price for a few minutes. What controls how long?
+
+22
+00:03:23,670 --> 00:03:36,740
+The expiry time, the TTL, you set when writing to the cache. Shorter TTLs mean fresher data, but more misses. For prices, you could also update or delete the cache entry whenever the price changes.
+
+23
+00:03:37,040 --> 00:03:50,750
+So, eighty thousand identical queries an hour? With a five minute cache, the database answers each of those eight questions about twelve times an hour. Everything else is a hit, served from memory in under a millisecond.
+
+24
+00:03:51,050 --> 00:04:03,920
+Exam tip. Reduce read load on a database, or store user sessions, with sub-millisecond latency, means ElastiCache. Analytics over very large datasets means Redshift, not RDS.
+
+25
+00:04:04,220 --> 00:04:13,330
+Common mistake. Caching without an expiry time. Stale data stays forever, and users see prices or stock levels that changed hours ago.
+
+26
+00:04:13,630 --> 00:04:15,055
+Quick recap.
+
+27
+00:04:15,355 --> 00:04:21,125
+One. ElastiCache keeps hot answers in memory. Valkey or Redis for most apps.
+
+28
+00:04:21,425 --> 00:04:27,755
+Two. Lazy loading caches on a miss, with a TTL. Write-through updates the cache on every write.
+
+29
+00:04:28,055 --> 00:04:32,545
+Three. Choose databases by the shape of the data and the questions you ask.
+
+30
+00:04:32,845 --> 00:04:40,895
+Up next, a new module. DNS and global delivery, starting with Route 53 and its routing policies. See you there.

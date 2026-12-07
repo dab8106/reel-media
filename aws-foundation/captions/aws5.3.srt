@@ -1,0 +1,115 @@
+1
+00:00:00,600 --> 00:00:09,370
+During its biggest sales, Amazon's own shopping systems handle tens of millions of database requests per second, on DynamoDB.
+
+2
+00:00:09,670 --> 00:00:16,320
+And the same database runs a tiny side project for a few rupees a month, with nothing to manage at all.
+
+3
+00:00:16,620 --> 00:00:26,290
+That range is unusual. But DynamoDB asks you to think about your data very differently. Get the keys right, and it flies. Get them wrong, and it fights you.
+
+4
+00:00:27,090 --> 00:00:28,560
+Dynamo D B.
+
+5
+00:00:28,860 --> 00:00:42,010
+Quick recap. RDS and Aurora are relational databases, with tables, joins and SQL. They're great when data is related, and queries change often. Now let's look at a database built for a different job.
+
+6
+00:00:42,310 --> 00:00:44,560
+So here's the one line to remember.
+
+7
+00:00:44,860 --> 00:00:56,490
+DynamoDB is a serverless key-value database. You look items up by their key, and it gives single-digit millisecond responses at almost any scale, with no servers to manage.
+
+8
+00:00:56,790 --> 00:01:08,200
+A DynamoDB table holds items, and each item is a set of attributes, up to four hundred kilobytes. There's no fixed schema. Two items can have completely different attributes.
+
+9
+00:01:08,500 --> 00:01:20,530
+What every item must have is the primary key. The simplest is a partition key, like customer ID. DynamoDB uses it to decide where to store the item, and to find it again instantly.
+
+10
+00:01:20,830 --> 00:01:34,600
+Or a composite key. A partition key plus a sort key. For ShopKart orders, partition key customer ID, sort key order date. Now one query returns all of a customer's orders, already sorted by date.
+
+11
+00:01:34,900 --> 00:01:45,450
+And pick a partition key with many different values. If every request hits the same key, like one popular product, you create a hot partition, and requests get throttled.
+
+12
+00:01:45,750 --> 00:01:55,680
+Next, capacity. In on-demand mode, you pay per request, and DynamoDB handles any traffic, instantly. Great for new or unpredictable apps.
+
+13
+00:01:55,980 --> 00:02:04,590
+In provisioned mode, you set reads and writes per second, optionally with auto scaling. It's cheaper for steady, predictable traffic.
+
+14
+00:02:04,890 --> 00:02:15,200
+What if you need to search by something that isn't the key? Like all orders with status pending? You add a global secondary index, with a different partition key, like status.
+
+15
+00:02:15,500 --> 00:02:26,330
+Without an index, you'd scan the whole table, reading every item. Scans are slow and expensive. Design your keys and indexes around the questions your app will ask.
+
+16
+00:02:26,630 --> 00:02:43,340
+A few extras worth knowing. DAX, an in-memory cache, for microsecond reads. Streams, which send every change to a Lambda function. Global tables, which copy the table to several Regions, for local reads and writes. And TTL, which deletes old items for free.
+
+17
+00:02:43,640 --> 00:02:54,170
+Think of a huge railway reservation chart, sorted by PNR number. Give the clerk a PNR, and he finds your booking in a second, no matter how many millions there are.
+
+18
+00:02:54,470 --> 00:03:05,780
+But ask him for every passenger wearing a blue shirt, and he has to read the whole chart. DynamoDB is that chart. Brilliant at the questions you planned for. Slow at the ones you didn't.
+
+19
+00:03:06,080 --> 00:03:07,770
+Okay, pause and think.
+
+20
+00:03:08,070 --> 00:03:18,900
+Your DynamoDB table of product views uses the date as the partition key. During the sale, writes are throttled, even though total capacity looks fine. Why?
+
+21
+00:03:25,200 --> 00:03:37,930
+A hot partition. On sale day, every write uses the same key, today's date, so all the traffic lands on one partition. Use a key with many values, like product ID, so the load spreads out.
+
+22
+00:03:38,230 --> 00:03:49,580
+So, millions of requests per second, or a few rupees a month? Same database. The secret is planning the questions first, then choosing keys and indexes that answer them directly.
+
+23
+00:03:49,880 --> 00:04:03,970
+Exam tip. Key-value or session data, single-digit millisecond latency at any scale, serverless, means DynamoDB. Microsecond reads means DAX. Multi-Region active-active writes means global tables.
+
+24
+00:04:04,270 --> 00:04:15,640
+Common mistake. Moving a relational app with lots of joins and ad hoc reports straight into DynamoDB. If your questions change every week, a relational database fits better.
+
+25
+00:04:15,940 --> 00:04:17,365
+Quick recap.
+
+26
+00:04:17,665 --> 00:04:23,575
+One. DynamoDB finds items by key, in single-digit milliseconds, with no servers.
+
+27
+00:04:23,875 --> 00:04:30,045
+Two. Choose a partition key with many values, add a sort key, and use indexes instead of scans.
+
+28
+00:04:30,345 --> 00:04:35,115
+Three. On-demand for unpredictable traffic, provisioned for steady traffic.
+
+29
+00:04:35,415 --> 00:04:42,465
+Up next, caching with ElastiCache, and a simple guide for choosing the right database for the job. See you there.

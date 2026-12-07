@@ -1,0 +1,119 @@
+1
+00:00:00,600 --> 00:00:09,390
+In Docker Zero to Pro, ShopKart became a set of containers. One command, docker compose up, and the whole shop runs on your laptop.
+
+2
+00:00:09,690 --> 00:00:20,080
+But your laptop isn't production. Who restarts a container at two a.m.? Who runs ten copies during a sale, across two zones, behind a load balancer?
+
+3
+00:00:20,380 --> 00:00:28,610
+On AWS, that's the job of a container orchestrator. And the simplest one doesn't even ask you to run a single server.
+
+4
+00:00:29,410 --> 00:00:31,560
+Containers on A.W.S.
+
+5
+00:00:31,860 --> 00:00:49,330
+Quick recap. We ran ShopKart on EC2 servers, with a launch template, a load balancer, and Auto Scaling. That works, but we still manage servers. And if you took Docker Zero to Pro, you already have ShopKart as container images. Let's run those images on AWS.
+
+6
+00:00:49,630 --> 00:00:51,880
+So here's the one line to remember.
+
+7
+00:00:52,180 --> 00:01:03,710
+ECR stores your container images. ECS runs and looks after your containers. And with Fargate, AWS provides the servers underneath, so you manage none.
+
+8
+00:01:04,010 --> 00:01:13,420
+Step one, the registry. Amazon ECR, Elastic Container Registry, is a private Docker Hub inside your AWS account.
+
+9
+00:01:13,720 --> 00:01:27,390
+You push the ShopKart API image to it, and ECS pulls it from there. ECR can scan images for known vulnerabilities, and lifecycle rules delete old images, so storage doesn't grow forever.
+
+10
+00:01:27,690 --> 00:01:36,180
+Step two, ECS, the Elastic Container Service. Four words to learn. A cluster is the logical home for your containers.
+
+11
+00:01:36,480 --> 00:01:46,630
+A task definition is the recipe. Which image, how much CPU and memory, which ports, environment variables, secrets, and the IAM task role.
+
+12
+00:01:46,930 --> 00:01:57,300
+A task is one running copy of that recipe. And a service keeps the right number of tasks running, replaces any that fail, and registers them with a load balancer.
+
+13
+00:01:57,600 --> 00:02:11,170
+Now, where do the tasks actually run? Two launch types. With the EC2 launch type, you run a group of EC2 instances, and ECS places containers onto them. You patch and scale those instances.
+
+14
+00:02:11,470 --> 00:02:23,000
+With Fargate, there are no instances for you at all. You say, this task needs half a CPU and one gigabyte of memory, and AWS runs it. You pay per second for exactly that.
+
+15
+00:02:23,300 --> 00:02:33,110
+For most teams starting out, Fargate is the right default. EC2 makes sense for very large, steady workloads, or special hardware like GPUs.
+
+16
+00:02:33,410 --> 00:02:46,060
+And EKS, the Elastic Kubernetes Service. If your company already uses Kubernetes, EKS runs the Kubernetes control plane for you, and your nodes can be EC2 or Fargate.
+
+17
+00:02:46,360 --> 00:02:55,410
+Kubernetes is powerful, but it's a lot to learn and operate. If you don't already need it, ECS is simpler, and very AWS-native.
+
+18
+00:02:55,710 --> 00:03:05,980
+Think of a food court. ECR is the central kitchen's recipe store. The task definition is one dish's recipe card, and each plate served is a task.
+
+19
+00:03:06,280 --> 00:03:16,370
+The service is the manager making sure there are always ten plates ready. And with Fargate, the food court even provides the stoves. You just bring the recipes.
+
+20
+00:03:16,670 --> 00:03:18,360
+Okay, pause and think.
+
+21
+00:03:18,660 --> 00:03:25,550
+Your ShopKart container on Fargate needs to read a secret from Secrets Manager. Where do you put that permission?
+
+22
+00:03:31,850 --> 00:03:45,040
+In the task role, set in the task definition. It works like an EC2 instance profile, but for the task. The containers get temporary credentials automatically. Never bake keys into the image.
+
+23
+00:03:45,340 --> 00:03:59,930
+So, who restarts a container at two a.m., and runs ten copies during a sale? The ECS service does both, with Fargate providing the compute. And in the lab, we'll deploy ShopKart exactly this way, behind a load balancer.
+
+24
+00:04:00,230 --> 00:04:17,240
+Exam tip. Run containers without managing servers means ECS or EKS on Fargate. Permissions for the application inside a task means the task role, while the task execution role is what ECS itself uses to pull images and write logs.
+
+25
+00:04:17,540 --> 00:04:27,590
+Common mistake. Choosing EKS just because Kubernetes is popular. If you don't need Kubernetes features, ECS on Fargate is far less to operate.
+
+26
+00:04:27,890 --> 00:04:29,315
+Quick recap.
+
+27
+00:04:29,615 --> 00:04:37,385
+One. ECR stores images. ECS runs them, with clusters, task definitions, tasks and services.
+
+28
+00:04:37,685 --> 00:04:43,335
+Two. Fargate runs tasks with no servers to manage, and is the default for most teams.
+
+29
+00:04:43,635 --> 00:04:49,125
+Three. EKS is managed Kubernetes, for teams that already need Kubernetes.
+
+30
+00:04:49,425 --> 00:04:56,275
+Up next, serverless with Lambda. Events, concurrency, cold starts, limits, and how you're billed. See you there.

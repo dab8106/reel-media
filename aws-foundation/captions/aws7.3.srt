@@ -1,0 +1,115 @@
+1
+00:00:00,600 --> 00:00:08,290
+A startup built its entire backend on Lambda and API Gateway. Launch day went perfectly. The bill was tiny.
+
+2
+00:00:08,590 --> 00:00:17,580
+A year later, traffic was steady, all day, every day. The serverless bill was now three times what a couple of small containers would cost.
+
+3
+00:00:17,880 --> 00:00:25,530
+Serverless wasn't wrong. It was right for launch, and wrong for that stage. Knowing where that line is, is real architecture.
+
+4
+00:00:26,330 --> 00:00:28,380
+A P Is with A P I Gateway.
+
+5
+00:00:28,680 --> 00:00:40,110
+Quick recap. Lambda runs code on events, scales from zero, and bills per request and per millisecond, with a fifteen minute limit. Now let's give our functions a front door on the internet.
+
+6
+00:00:40,410 --> 00:00:42,660
+So here's the one line to remember.
+
+7
+00:00:42,960 --> 00:00:54,710
+API Gateway is a managed front door for APIs. It takes HTTP requests, handles authentication and throttling, and passes them to Lambda or other back ends.
+
+8
+00:00:55,010 --> 00:01:03,240
+There are a few kinds. HTTP APIs are the newer, simpler, and cheaper option. For most Lambda back ends, start here.
+
+9
+00:01:03,540 --> 00:01:16,830
+REST APIs have more features. Request validation, API keys with usage plans, response caching, and more control. And WebSocket APIs keep a two-way connection open, for chat or live updates.
+
+10
+00:01:17,130 --> 00:01:26,300
+Whichever you choose, API Gateway does the boring, important work. Throttling, so one client can't flood you. A limit per second, with bursts.
+
+11
+00:01:26,600 --> 00:01:40,830
+Authentication. With IAM, with Amazon Cognito user pools, with JSON web tokens, or with your own Lambda authorizer. And stages, like dev and prod, plus custom domain names and HTTPS.
+
+12
+00:01:41,130 --> 00:01:50,940
+For ShopKart, a POST to slash orders goes through API Gateway to the order function. The function saves the order, and triggers the confirmation email.
+
+13
+00:01:51,240 --> 00:01:54,630
+Now, the honest part. When is serverless the wrong choice?
+
+14
+00:01:54,930 --> 00:02:08,140
+Long-running work, over fifteen minutes. Heavy, steady traffic all day, where you pay a premium per request instead of a flat rate for a busy server. Very latency-sensitive paths, where cold starts hurt.
+
+15
+00:02:08,440 --> 00:02:15,730
+And workloads that need special hardware, or long-lived connections to a database that can't handle many short ones.
+
+16
+00:02:16,030 --> 00:02:27,740
+Most real systems mix both. Containers for the steady core, like ShopKart's API, and Lambda for events and spiky jobs, like emails, image resizing and nightly reports.
+
+17
+00:02:28,040 --> 00:02:36,670
+Think of eating out versus cooking at home. For an occasional meal, a restaurant is perfect. No kitchen, no cleaning, you pay per plate.
+
+18
+00:02:36,970 --> 00:02:47,120
+But if you eat the same meal three times a day, every day, cooking at home becomes much cheaper. Serverless is the restaurant. Steady traffic is eating every day.
+
+19
+00:02:47,420 --> 00:02:49,130
+Okay, pause and think.
+
+20
+00:02:49,430 --> 00:03:01,840
+ShopKart's mobile app calls one public API. You need per-customer API keys with monthly request quotas, and caching of responses. HTTP API or REST API?
+
+21
+00:03:08,140 --> 00:03:20,870
+REST API. API keys with usage plans and response caching are REST API features. If you just needed a simple, cheap front door for Lambda, an HTTP API would do.
+
+22
+00:03:21,170 --> 00:03:34,900
+So, the startup with the growing bill? Keep Lambda for the spiky, event-driven parts, and move the steady, all-day API onto a couple of containers. Revisit the choice as traffic changes. That's not a failure. It's architecture.
+
+23
+00:03:35,200 --> 00:03:50,070
+Exam tip. A serverless REST back end means API Gateway plus Lambda. Throttling clients, API keys and usage quotas mean API Gateway usage plans. Long-running or steady high-throughput work points away from Lambda.
+
+24
+00:03:50,370 --> 00:03:59,660
+Common mistake. Treating serverless as always cheaper. It's cheapest for spiky and low traffic. For steady, heavy load, compare it with containers.
+
+25
+00:03:59,960 --> 00:04:01,385
+Quick recap.
+
+26
+00:04:01,685 --> 00:04:09,295
+One. API Gateway is the front door. HTTP APIs for most cases, REST APIs for more features.
+
+27
+00:04:09,595 --> 00:04:14,745
+Two. It handles throttling, authentication, stages and custom domains for you.
+
+28
+00:04:15,045 --> 00:04:21,655
+Three. Serverless fits spiky, event-driven work. Steady heavy load often fits containers better.
+
+29
+00:04:21,955 --> 00:04:28,065
+Up next, a new module. Decoupling with queues and topics, SQS and SNS. See you there.

@@ -1,0 +1,119 @@
+1
+00:00:00,600 --> 00:00:11,450
+Twelve VPCs. One office in Pune, one in Bengaluru. A data center the company still runs. And every one of them needs to talk to some of the others.
+
+2
+00:00:11,750 --> 00:00:18,100
+Connect them one by one, and you end up with a tangle of links nobody can draw on a whiteboard anymore.
+
+3
+00:00:18,400 --> 00:00:26,030
+AWS has a different tool for each kind of connection. Pick the right one, and that tangle becomes a simple picture.
+
+4
+00:00:26,830 --> 00:00:28,530
+Connecting networks.
+
+5
+00:00:28,830 --> 00:00:41,940
+Quick recap. A VPC is a private network, with public and private subnets, and two firewalls. Now, how does a VPC talk to AWS services, to other VPCs, and to your office?
+
+6
+00:00:42,240 --> 00:00:44,470
+So here's the one line to remember.
+
+7
+00:00:44,770 --> 00:00:58,720
+Endpoints connect a VPC to AWS services privately. Peering and Transit Gateway connect VPCs to each other. VPN and Direct Connect connect your own buildings to AWS.
+
+8
+00:00:59,020 --> 00:01:10,710
+Start with the simplest. Your private app server needs to read from S3. Without anything special, that traffic goes out through the NAT gateway, and you pay NAT charges for every gigabyte.
+
+9
+00:01:11,010 --> 00:01:21,440
+A VPC endpoint gives you a private path instead. For S3 and DynamoDB, there's a gateway endpoint. It's just an entry in the route table, and it's free.
+
+10
+00:01:21,740 --> 00:01:36,950
+For most other services, like Secrets Manager or ECR, there's an interface endpoint. It puts a private network interface for that service right inside your subnet. It costs a little per hour, and traffic never leaves the AWS network.
+
+11
+00:01:37,250 --> 00:01:48,740
+Next, VPC to VPC. VPC peering connects two VPCs directly, like a private cable between them. Even across accounts, even across Regions.
+
+12
+00:01:49,040 --> 00:02:00,810
+Two rules. Their address ranges must not overlap. And peering is not transitive. If A peers with B, and B peers with C, A still can't reach C. You'd need a separate A to C link.
+
+13
+00:02:01,110 --> 00:02:10,040
+That's fine for two or three VPCs. With twelve, peering every pair means sixty six links. So we use a Transit Gateway.
+
+14
+00:02:10,340 --> 00:02:21,330
+A Transit Gateway is a hub. Every VPC, and every VPN, connects to it once. The hub routes between them, and you control who can reach whom with its route tables.
+
+15
+00:02:21,630 --> 00:02:34,100
+Now your office or data center. The quick option is a Site-to-Site VPN. An encrypted tunnel over the public internet. It's ready in minutes, and AWS gives you two tunnels for redundancy.
+
+16
+00:02:34,400 --> 00:02:49,930
+The serious option is Direct Connect. A dedicated private line from your data center into AWS. Steady speed, steady latency, lower data transfer prices. But it takes weeks to set up, and the traffic isn't encrypted by default.
+
+17
+00:02:50,230 --> 00:02:57,440
+Many companies use both. Direct Connect for daily traffic, and a VPN as the backup if the line goes down.
+
+18
+00:02:57,740 --> 00:03:06,550
+Think of a city. VPC endpoints are private service lanes to government offices. Peering is a private bridge between two neighbourhoods.
+
+19
+00:03:06,850 --> 00:03:17,500
+A Transit Gateway is the central bus station every route passes through. A VPN is a tunnel under a public road. And Direct Connect is your own private highway.
+
+20
+00:03:17,800 --> 00:03:19,510
+Okay, pause and think.
+
+21
+00:03:19,810 --> 00:03:31,140
+VPC A is peered with VPC B, and VPC B is peered with VPC C. Can a server in VPC A reach a server in VPC C?
+
+22
+00:03:37,440 --> 00:03:47,990
+No. Peering is not transitive. A can reach B, and B can reach C, but A can't reach C through B. You'd add an A to C peering, or move all three onto a Transit Gateway.
+
+23
+00:03:48,290 --> 00:04:06,180
+So, the twelve VPCs, two offices and a data center? One Transit Gateway in the middle. Each VPC attaches once. The data center connects with Direct Connect, the offices with VPN. And S3 traffic stays private through gateway endpoints. One simple picture.
+
+24
+00:04:06,480 --> 00:04:23,190
+Exam tip. Private access to S3 or DynamoDB without NAT costs means a gateway endpoint. Many VPCs needing to talk to each other means Transit Gateway. Consistent, private, high-bandwidth connection to on-premises means Direct Connect.
+
+25
+00:04:23,490 --> 00:04:33,600
+Common mistake. Expecting traffic to flow through a chain of peered VPCs. It doesn't. Peering only connects the two VPCs at each end.
+
+26
+00:04:33,900 --> 00:04:35,325
+Quick recap.
+
+27
+00:04:35,625 --> 00:04:44,175
+One. Gateway endpoints give free private access to S3 and DynamoDB. Interface endpoints cover most other services.
+
+28
+00:04:44,475 --> 00:04:50,905
+Two. Peering links two VPCs, and isn't transitive. Transit Gateway is the hub for many.
+
+29
+00:04:51,205 --> 00:04:57,915
+Three. VPN is quick and encrypted over the internet. Direct Connect is a dedicated private line.
+
+30
+00:04:58,215 --> 00:05:08,165
+Up next, we move from networks to servers. EC2 in depth, instance types, images, and how a server sets itself up on first boot. See you there.

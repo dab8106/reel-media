@@ -1,0 +1,123 @@
+1
+00:00:00,600 --> 00:00:12,250
+Here's a surprising fact. S3 is designed for eleven nines of durability. Store ten million files, and on average, you'd expect to lose one, once every ten thousand years.
+
+2
+00:00:12,550 --> 00:00:22,540
+That's why Netflix, Airbnb and thousands of Indian startups keep their most important files in it. Images, backups, logs, even whole data lakes.
+
+3
+00:00:22,840 --> 00:00:32,230
+And yet many teams overpay for S3 by three or four times, because they keep every file in the most expensive class, forever. Let's fix that.
+
+4
+00:00:33,030 --> 00:00:34,720
+S3 fundamentals.
+
+5
+00:00:35,020 --> 00:00:47,210
+Quick recap. Servers use EBS volumes, which live in one zone, and EFS, a shared file system. Now meet the storage that isn't attached to any server at all. S3.
+
+6
+00:00:47,510 --> 00:00:49,760
+So here's the one line to remember.
+
+7
+00:00:50,060 --> 00:01:02,410
+S3 stores objects, files with a key and some metadata, inside buckets. You reach it over HTTPS from anywhere, it scales without limits, and you pay for what you store and move.
+
+8
+00:01:02,710 --> 00:01:15,040
+Let's start with a bucket. It's a container for objects, created in one Region. Its name must be unique across every AWS account in the world, so shopkart dash images might already be taken.
+
+9
+00:01:15,340 --> 00:01:31,570
+Inside, each object has a key, like images slash products slash shoe dash forty two dot jpg. Those slashes look like folders, but S3 is actually flat. The key is just a long name, and the console shows the slashes as folders to help you.
+
+10
+00:01:31,870 --> 00:01:42,120
+One object can be up to five terabytes. For big files, upload them in parts, with multipart upload, so one failed part doesn't restart the whole upload.
+
+11
+00:01:42,420 --> 00:01:50,950
+S3 Standard copies your data across at least three Availability Zones automatically. That's where the eleven nines come from.
+
+12
+00:01:51,250 --> 00:01:58,160
+And it's strongly consistent. The moment an upload succeeds, every reader sees the new version. No waiting.
+
+13
+00:01:58,460 --> 00:02:06,350
+Now the money part. Storage classes. S3 Standard is for data you use often. Fast, and the highest price per gigabyte.
+
+14
+00:02:06,650 --> 00:02:20,240
+Standard Infrequent Access is cheaper to store, but you pay a little each time you read. Good for backups you rarely open. One Zone Infrequent Access keeps just one copy, in one zone, for data you can recreate.
+
+15
+00:02:20,540 --> 00:02:35,630
+Then the Glacier classes, for archives. Glacier Instant Retrieval still reads in milliseconds. Glacier Flexible Retrieval takes minutes to hours. And Glacier Deep Archive, the cheapest storage on AWS, takes up to twelve hours.
+
+16
+00:02:35,930 --> 00:02:44,800
+Not sure how often a file is used? Intelligent-Tiering watches the access pattern, and moves each object to the cheaper tier automatically.
+
+17
+00:02:45,100 --> 00:02:56,890
+And you don't move files by hand. You write lifecycle rules. For ShopKart's logs: keep them in Standard for thirty days, move them to Glacier after ninety, and delete them after a year.
+
+18
+00:02:57,190 --> 00:03:05,400
+Set it once, and S3 does it forever, for every new file. This one rule is usually where those three-times savings come from.
+
+19
+00:03:05,700 --> 00:03:16,550
+Think of where you keep things at home. Daily clothes stay in the wardrobe. Winter jackets go up to the loft. Old tax papers go into a sealed box at your parents' house.
+
+20
+00:03:16,850 --> 00:03:28,160
+All safe, but each one costs a different amount of space and effort to get back. Storage classes are the same idea, and lifecycle rules are you, packing things away on a schedule.
+
+21
+00:03:28,460 --> 00:03:30,150
+Okay, pause and think.
+
+22
+00:03:30,450 --> 00:03:41,820
+ShopKart keeps invoices for seven years for the tax authorities. After the first month, nobody reads them, but if an auditor asks, you need one within a day. Which storage class?
+
+23
+00:03:48,120 --> 00:04:02,670
+Glacier Deep Archive, moved there by a lifecycle rule after thirty days. It's the cheapest, and a retrieval within twelve hours meets the one-day need. If you needed them in milliseconds, you'd pick Glacier Instant Retrieval instead.
+
+24
+00:04:02,970 --> 00:04:16,680
+So, the teams paying three or four times too much? One lifecycle rule fixes most of it. Hot files stay in Standard, older ones move to Glacier, and expired ones are deleted, without anyone remembering to do it.
+
+25
+00:04:16,980 --> 00:04:33,030
+Exam tip. Read the access pattern and the retrieval time. Unknown or changing access means Intelligent-Tiering. Rare access but needed in milliseconds means Glacier Instant Retrieval. Lowest cost, and hours are fine, means Deep Archive.
+
+26
+00:04:33,330 --> 00:04:44,380
+Common mistake. Picking One Zone Infrequent Access for data that can't be recreated. It keeps only one copy, in one zone. If that zone is lost, so is the data.
+
+27
+00:04:44,680 --> 00:04:46,105
+Quick recap.
+
+28
+00:04:46,405 --> 00:04:53,195
+One. S3 stores objects in buckets. Keys are flat names, and objects go up to five terabytes.
+
+29
+00:04:53,495 --> 00:04:59,405
+Two. Storage classes trade price against access speed, from Standard down to Deep Archive.
+
+30
+00:04:59,705 --> 00:05:05,635
+Three. Lifecycle rules move and delete objects automatically, and that's where the savings are.
+
+31
+00:05:05,935 --> 00:05:15,245
+Up next, S3 security. Block Public Access, bucket policies, encryption, presigned URLs, versioning and Object Lock. See you there.

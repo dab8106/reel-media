@@ -1,0 +1,115 @@
+1
+00:00:00,600 --> 00:00:09,590
+A mobile game studio in Bengaluru launches worldwide. Players in Brazil complain of lag. The game servers run in Mumbai.
+
+2
+00:00:09,890 --> 00:00:15,200
+They add CloudFront, because that's what they've heard speeds things up. Nothing changes.
+
+3
+00:00:15,500 --> 00:00:23,090
+Why? Because CloudFront and Global Accelerator solve different problems. Today you'll know exactly which one to reach for.
+
+4
+00:00:23,890 --> 00:00:25,220
+Going global.
+
+5
+00:00:25,520 --> 00:00:40,030
+Quick recap. CloudFront caches content at edge locations, with a private S3 bucket behind it. Route 53 sends users to the right place. Now let's compare the two tools AWS gives you for global users.
+
+6
+00:00:40,330 --> 00:00:42,580
+So here's the one line to remember.
+
+7
+00:00:42,880 --> 00:00:59,510
+CloudFront caches and serves HTTP content close to users. Global Accelerator doesn't cache anything. It gives you two fixed IP addresses, and carries any TCP or UDP traffic over AWS's own network, to your app in its Region.
+
+8
+00:00:59,810 --> 00:01:09,160
+Let's go deeper on CloudFront first. One distribution can have several origins. S3 for images, the load balancer for the API.
+
+9
+00:01:09,460 --> 00:01:19,530
+Cache behaviors decide which path goes where, and how it's cached. Slash images, cache for a day. Slash API, don't cache, but pass the request through.
+
+10
+00:01:19,830 --> 00:01:34,500
+Even uncached API calls get faster, because the user's connection ends at a nearby edge, and the edge talks to your origin over AWS's network. Plus you get HTTPS, compression, and protection at the edge.
+
+11
+00:01:34,800 --> 00:01:43,050
+And for private content, like paid course videos, CloudFront signed URLs or signed cookies give access only to paying users.
+
+12
+00:01:43,350 --> 00:01:55,640
+Now Global Accelerator. You get two static anycast IP addresses. Anycast means the same IP is announced from edge locations everywhere, so each user connects to the nearest one.
+
+13
+00:01:55,940 --> 00:02:08,530
+From there, the traffic rides the AWS global network, instead of the public internet, to your endpoints. Load balancers, EC2 instances, or Elastic IPs, in one or more Regions.
+
+14
+00:02:08,830 --> 00:02:19,520
+It checks endpoint health continuously, and moves traffic to a healthy Region in seconds. No DNS caching delays, because the IP addresses never change.
+
+15
+00:02:19,820 --> 00:02:28,050
+So, when do you use which? Websites, images, videos, and HTTP APIs that benefit from caching, use CloudFront.
+
+16
+00:02:28,350 --> 00:02:44,000
+Gaming, voice, IoT, anything over UDP or non-HTTP TCP, or when customers need fixed IP addresses to allow in their firewalls, or the fastest possible failover between Regions, use Global Accelerator.
+
+17
+00:02:44,300 --> 00:02:53,470
+Think of a courier company. CloudFront is a chain of local warehouses. Popular items are already in your city, so delivery is instant.
+
+18
+00:02:53,770 --> 00:03:04,060
+Global Accelerator is the company's private highway. Nothing is stored along the way, but your parcel gets on the highway near your home, and never sits in public traffic.
+
+19
+00:03:04,360 --> 00:03:06,050
+Okay, pause and think.
+
+20
+00:03:06,350 --> 00:03:16,720
+Back to the game studio. Players connect over UDP to game servers in Mumbai and Frankfurt, and need the lowest latency and fast failover. Which service?
+
+21
+00:03:23,020 --> 00:03:37,250
+Global Accelerator. Game traffic is UDP, and there's nothing to cache, so CloudFront can't help. Global Accelerator puts players on the AWS network at the nearest edge, and fails over between Regions in seconds.
+
+22
+00:03:37,550 --> 00:03:51,960
+So, the lag in Brazil? Global Accelerator puts players onto the AWS network right in Brazil, and carries their game traffic to the servers. And CloudFront is still perfect for the game's website, and its big downloads.
+
+23
+00:03:52,260 --> 00:04:06,730
+Exam tip. Static IP addresses, non-HTTP protocols, or deterministic fast failover across Regions means Global Accelerator. Caching static and dynamic web content at the edge means CloudFront.
+
+24
+00:04:07,030 --> 00:04:14,620
+Common mistake. Thinking Global Accelerator caches content. It doesn't. It only improves the path your traffic takes.
+
+25
+00:04:14,920 --> 00:04:16,345
+Quick recap.
+
+26
+00:04:16,645 --> 00:04:24,335
+One. CloudFront caches HTTP content near users, with several origins and cache behaviors per path.
+
+27
+00:04:24,635 --> 00:04:33,325
+Two. Global Accelerator gives two static anycast IPs, and carries TCP or UDP over the AWS network.
+
+28
+00:04:33,625 --> 00:04:41,475
+Three. Web content means CloudFront. Games, fixed IPs and fast Region failover mean Global Accelerator.
+
+29
+00:04:41,775 --> 00:04:51,905
+Up next, a new module. Containers on AWS. ECR, ECS on Fargate, and EKS, building on Docker Zero to Pro. See you there.

@@ -1,0 +1,119 @@
+1
+00:00:00,600 --> 00:00:08,190
+The first person to notice ShopKart was down last Sunday was a customer. On Twitter. Forty minutes after it broke.
+
+2
+00:00:08,490 --> 00:00:17,020
+The servers were running. The load balancer was fine. But the database had run out of storage, and every order was failing quietly.
+
+3
+00:00:17,320 --> 00:00:23,410
+You can't fix what you can't see. Today, we give ShopKart eyes and an alarm bell, with CloudWatch.
+
+4
+00:00:24,210 --> 00:00:25,485
+CloudWatch.
+
+5
+00:00:25,785 --> 00:00:38,395
+Quick recap. ShopKart now runs on load balancers, containers, Lambda, RDS, queues and workflows. That's a lot of moving parts. Now we need to know, at any moment, whether each one is healthy.
+
+6
+00:00:38,695 --> 00:00:40,945
+So here's the one line to remember.
+
+7
+00:00:41,245 --> 00:00:51,135
+CloudWatch collects metrics and logs from your AWS resources and apps, alarms when something crosses a threshold, and shows it all on dashboards.
+
+8
+00:00:51,435 --> 00:01:06,945
+Metrics first. Numbers over time. Almost every AWS service sends them automatically. EC2 sends CPU use. The load balancer sends request counts, latency and error rates. RDS sends free storage space.
+
+9
+00:01:07,245 --> 00:01:23,835
+EC2 sends basic metrics every five minutes, or every minute with detailed monitoring. But notice what's missing. Memory and disk space inside the server. AWS can't see inside your operating system. For those, install the CloudWatch agent.
+
+10
+00:01:24,135 --> 00:01:32,905
+And you can send your own custom metrics. Orders per minute, payment failures. Business numbers are often the best early warning of all.
+
+11
+00:01:33,205 --> 00:01:46,695
+Next, logs. CloudWatch Logs collects them into log groups, one per app or service. Lambda sends its logs automatically. Containers on ECS can too, and the agent sends server logs.
+
+12
+00:01:46,995 --> 00:01:56,085
+Set a retention period on every log group, like thirty days. By default, logs are kept forever, and you pay for every gigabyte, forever.
+
+13
+00:01:56,385 --> 00:02:06,975
+And to search them, use Logs Insights. A simple query language, like show the twenty most common errors in the last hour, across millions of lines in seconds.
+
+14
+00:02:07,275 --> 00:02:20,265
+Now alarms. An alarm watches one metric. For example, RDS free storage space below five gigabytes, for five minutes. It has three states. OK, ALARM, and insufficient data.
+
+15
+00:02:20,565 --> 00:02:33,315
+When it goes into ALARM, it acts. Send a message to an SNS topic, which emails or messages the on-call engineer. Or trigger Auto Scaling. Or even recover an EC2 instance.
+
+16
+00:02:33,615 --> 00:02:43,545
+Good alarms are about what users feel. Error rate, latency, failed orders. Not every CPU spike. Too many alarms, and people start ignoring them.
+
+17
+00:02:43,845 --> 00:02:55,755
+And dashboards. One screen with the numbers that matter for ShopKart. Requests, errors, latency, orders, queue length, database storage. The first place you look when something feels wrong.
+
+18
+00:02:56,055 --> 00:03:02,165
+Think of a car's dashboard. The speedometer and fuel gauge are metrics. The trip log is the logs.
+
+19
+00:03:02,465 --> 00:03:11,115
+And the warning light that comes on when fuel runs low is an alarm. You don't stare at the fuel gauge all day. You trust the light to tell you.
+
+20
+00:03:11,415 --> 00:03:13,125
+Okay, pause and think.
+
+21
+00:03:13,425 --> 00:03:23,315
+You want an alarm when memory use on your EC2 servers goes above ninety percent. But you can't find a memory metric in CloudWatch. Why?
+
+22
+00:03:29,615 --> 00:03:42,865
+EC2 doesn't send memory metrics, because AWS can't see inside your operating system. Install the CloudWatch agent on the servers, and it will publish memory and disk metrics you can alarm on.
+
+23
+00:03:43,165 --> 00:03:55,895
+So, the Sunday outage? With an alarm on free storage space, the on-call engineer would have been messaged long before the database filled up. The first person to know would be on your team, not on Twitter.
+
+24
+00:03:56,195 --> 00:04:09,045
+Exam tip. Memory or disk space metrics from EC2 means the CloudWatch agent. Notify a team when a metric crosses a threshold means a CloudWatch alarm with an SNS topic.
+
+25
+00:04:09,345 --> 00:04:18,715
+Common mistake. Leaving log retention at never expire. Logs pile up for years, and so does the bill. Set retention on every log group.
+
+26
+00:04:19,015 --> 00:04:20,440
+Quick recap.
+
+27
+00:04:20,740 --> 00:04:27,230
+One. Metrics are numbers over time. Use the agent for memory and disk, and add business metrics.
+
+28
+00:04:27,530 --> 00:04:32,720
+Two. Logs go to log groups. Set retention, and search them with Logs Insights.
+
+29
+00:04:33,020 --> 00:04:39,630
+Three. Alarms watch metrics and act, through SNS or Auto Scaling. Alarm on what users feel.
+
+30
+00:04:39,930 --> 00:04:46,940
+Up next, who did what. CloudTrail, AWS Config, and the basics of auditing an account. See you there.

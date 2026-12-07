@@ -1,0 +1,119 @@
+1
+00:00:00,600 --> 00:00:10,370
+The AWS bill jumped from two lakh rupees to five lakh in one month. The finance team asks a simple question. Which team, and which project?
+
+2
+00:00:10,670 --> 00:00:19,020
+Nobody can answer. Everything is in one account, nothing is labelled, and the bill just says EC2, five lakh rupees.
+
+3
+00:00:19,320 --> 00:00:26,710
+Controlling cost isn't about one clever trick. It's four habits. See it, label it, alert on it, and right-size it.
+
+4
+00:00:27,510 --> 00:00:29,460
+Keeping costs under control.
+
+5
+00:00:29,760 --> 00:00:43,110
+Quick recap. AWS charges for compute, storage, requests and data transfer. Savings Plans cut steady costs, and Spot cuts interruptible work. Now let's make sure we always know where the money goes.
+
+6
+00:00:43,410 --> 00:00:45,660
+So here's the one line to remember.
+
+7
+00:00:45,960 --> 00:00:56,070
+Tag everything, so costs belong to someone. Watch them with Cost Explorer. Alert early with Budgets and anomaly detection. And right-size what's too big.
+
+8
+00:00:56,370 --> 00:01:06,740
+Habit one, tags. A tag is a label, a key and a value, on a resource. Like project equals ShopKart, team equals payments, environment equals production.
+
+9
+00:01:07,040 --> 00:01:22,130
+Then activate them as cost allocation tags in the billing console. Now every line on the bill can be grouped by project or team. Enforce tagging with tag policies in AWS Organizations, so new resources can't skip it.
+
+10
+00:01:22,430 --> 00:01:32,280
+And separate accounts help even more. Production, staging and each team's sandbox in their own accounts, under one organization, with one consolidated bill.
+
+11
+00:01:32,580 --> 00:01:41,870
+Habit two, see it. Cost Explorer shows your spending over time, grouped by service, account, Region, or tag. Spot the jump, then click into it.
+
+12
+00:01:42,170 --> 00:01:48,240
+It also forecasts the rest of the month, and recommends Savings Plans based on your real usage.
+
+13
+00:01:48,540 --> 00:02:01,630
+Habit three, alert early. AWS Budgets, which we set up on day one of this course, emails you when actual or forecasted spend crosses a limit. Make one per team or project, using tags.
+
+14
+00:02:01,930 --> 00:02:10,380
+Budget actions can even respond automatically, like applying a policy that stops new resources being launched in a sandbox account.
+
+15
+00:02:10,680 --> 00:02:21,950
+And Cost Anomaly Detection uses machine learning to spot unusual spend, like a service that suddenly costs three times more than normal, and alerts you, often within a day.
+
+16
+00:02:22,250 --> 00:02:35,800
+Habit four, right-size. Many servers run at ten percent CPU, all month. Compute Optimizer looks at real usage, and recommends smaller instance types, or Graviton, often saving a third or more.
+
+17
+00:02:36,100 --> 00:02:50,930
+Trusted Advisor flags idle load balancers, unattached EBS volumes, and old snapshots. And schedule dev and test environments to switch off at night and on weekends. That alone can cut their cost by about two thirds.
+
+18
+00:02:51,230 --> 00:03:01,100
+Think of a household budget. Tags are writing each expense in the right column. Groceries, school fees, petrol. Cost Explorer is the monthly review.
+
+19
+00:03:01,400 --> 00:03:09,330
+Budgets are the alert when you cross a limit. And right-sizing is noticing you pay for a gym you never visit, and cancelling it.
+
+20
+00:03:09,630 --> 00:03:11,340
+Okay, pause and think.
+
+21
+00:03:11,640 --> 00:03:21,410
+Finance wants a monthly report of AWS cost per project, and an email when any project is about to go over its budget. What do you set up?
+
+22
+00:03:27,710 --> 00:03:42,160
+Tag every resource with the project, and activate it as a cost allocation tag. Then Cost Explorer can group spend by project, and an AWS Budget per project, filtered by that tag, emails when the forecast goes over.
+
+23
+00:03:42,460 --> 00:03:56,830
+So, the bill that jumped by three lakh? With tags, Cost Explorer shows it was the analytics team's new cluster, in one click. And next time, a budget and anomaly detection would have warned them in the first few days, not at month end.
+
+24
+00:03:57,130 --> 00:04:14,020
+Exam tip. Track costs by project or department means cost allocation tags. Alert when spend exceeds a threshold means AWS Budgets. Find over-provisioned instances means Compute Optimizer. Visualize and forecast spend means Cost Explorer.
+
+25
+00:04:14,320 --> 00:04:24,810
+Common mistake. Adding tags but never activating them as cost allocation tags. Until you activate them in the billing console, they don't appear in cost reports.
+
+26
+00:04:25,110 --> 00:04:26,535
+Quick recap.
+
+27
+00:04:26,835 --> 00:04:32,025
+One. Tag everything, activate cost allocation tags, and use separate accounts.
+
+28
+00:04:32,325 --> 00:04:38,495
+Two. Cost Explorer shows and forecasts spend. Budgets and anomaly detection alert early.
+
+29
+00:04:38,795 --> 00:04:45,005
+Three. Right-size with Compute Optimizer and Trusted Advisor, and switch dev and test off at night.
+
+30
+00:04:45,305 --> 00:04:53,415
+Up next, the final lesson. Designing for failure, disaster recovery strategies, and the Well-Architected Framework. See you there.

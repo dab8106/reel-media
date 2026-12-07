@@ -1,0 +1,119 @@
+1
+00:00:00,600 --> 00:00:13,590
+Sale day. Ten thousand orders arrive in one minute. The checkout service saves each order, charges the card, sends an email, updates the stock, and notifies the warehouse, all before it replies to the customer.
+
+2
+00:00:13,890 --> 00:00:22,300
+The email provider slows down. Now checkout slows down. Then it times out. Customers can't pay, because an email was slow.
+
+3
+00:00:22,600 --> 00:00:29,210
+The fix isn't a faster email provider. It's to stop doing everything at once. Put a queue in the middle.
+
+4
+00:00:30,010 --> 00:00:31,520
+Queues and topics.
+
+5
+00:00:31,820 --> 00:00:45,030
+Quick recap. ShopKart has an API on containers, and Lambda functions for event-driven jobs, like the confirmation email. Now let's connect the pieces so that one slow part can't drag the others down.
+
+6
+00:00:45,330 --> 00:00:47,580
+So here's the one line to remember.
+
+7
+00:00:47,880 --> 00:01:01,270
+A queue lets one part of your system hand work to another, and move on, without waiting. SQS is AWS's queue. SNS is AWS's topic, which sends one message to many subscribers.
+
+8
+00:01:01,570 --> 00:01:12,860
+Here's how SQS works. A producer, our checkout, sends a message to the queue, like order one two three placed. It gets an instant OK, and replies to the customer.
+
+9
+00:01:13,160 --> 00:01:26,310
+A consumer, like an email worker, polls the queue, receives the message, does the work, and then deletes the message. If the worker is slow, or down, messages just wait in the queue, safely, for up to fourteen days.
+
+10
+00:01:26,610 --> 00:01:32,960
+And when the queue grows, you add more workers. The queue's length is a perfect signal for Auto Scaling.
+
+11
+00:01:33,260 --> 00:01:43,250
+Now, a detail that matters. When a worker receives a message, it becomes invisible to other workers, for the visibility timeout, thirty seconds by default.
+
+12
+00:01:43,550 --> 00:01:54,220
+If the worker finishes and deletes it, done. If the worker crashes, the timeout ends, and the message becomes visible again, for another worker to try. Nothing is lost.
+
+13
+00:01:54,520 --> 00:02:04,910
+But a broken message could fail forever. So you set a dead-letter queue. After, say, five failed attempts, the message moves there, out of the way, for a human to inspect.
+
+14
+00:02:05,210 --> 00:02:18,680
+SQS comes in two types. Standard queues have nearly unlimited throughput, deliver every message at least once, and keep the order on a best-effort basis. So your worker must handle the occasional duplicate.
+
+15
+00:02:18,980 --> 00:02:30,150
+FIFO queues, first in first out, keep messages in exact order, and process each one exactly once. They're for things like payments, where order matters. With a little less throughput.
+
+16
+00:02:30,450 --> 00:02:45,720
+Now SNS, the Simple Notification Service. A publisher sends one message to a topic, and SNS pushes a copy to every subscriber. SQS queues, Lambda functions, HTTP endpoints, email, or SMS.
+
+17
+00:02:46,020 --> 00:03:02,670
+The classic pattern is fan-out. Checkout publishes order placed to one SNS topic. Three SQS queues subscribe. One for email, one for stock, one for the warehouse. Each team processes at its own pace, and adding a fourth is just one more subscription.
+
+18
+00:03:02,970 --> 00:03:13,460
+Think of a restaurant. The waiter doesn't stand in the kitchen until the food is ready. He pins the order slip on the rail, and goes back to the customers. The rail is the queue.
+
+19
+00:03:13,760 --> 00:03:23,230
+And when the head chef shouts one order to the whole kitchen, the grill, the tandoor and the dessert station all hear it at once. That's an SNS topic.
+
+20
+00:03:23,530 --> 00:03:25,220
+Okay, pause and think.
+
+21
+00:03:25,520 --> 00:03:33,110
+An email worker crashes halfway through processing a message, and never deletes it. What happens to that order's email?
+
+22
+00:03:39,410 --> 00:03:51,880
+It isn't lost. When the visibility timeout ends, the message becomes visible again, and another worker processes it. If it keeps failing, it moves to the dead-letter queue after the maximum number of tries.
+
+23
+00:03:52,180 --> 00:04:05,710
+So, sale day with a slow email provider? Checkout publishes one message and replies to the customer instantly. The email queue fills up for a few minutes, the workers catch up, and every customer can still pay.
+
+24
+00:04:06,010 --> 00:04:21,580
+Exam tip. Decouple components, absorb traffic spikes, and process work asynchronously means SQS. Strict ordering and no duplicates means FIFO. One event delivered to many consumers means SNS fan-out to SQS queues.
+
+25
+00:04:21,880 --> 00:04:31,770
+Common mistake. Setting the visibility timeout shorter than the time the work takes. The message reappears while it's still being processed, and gets handled twice.
+
+26
+00:04:32,070 --> 00:04:33,495
+Quick recap.
+
+27
+00:04:33,795 --> 00:04:41,405
+One. SQS lets producers hand off work and move on. Messages wait safely until a worker deletes them.
+
+28
+00:04:41,705 --> 00:04:47,915
+Two. Visibility timeouts retry failed work, and dead-letter queues catch messages that keep failing.
+
+29
+00:04:48,215 --> 00:04:55,645
+Three. Standard queues for scale, FIFO for strict order. SNS fans one message out to many subscribers.
+
+30
+00:04:55,945 --> 00:05:02,595
+Up next, events and workflows. EventBridge, Step Functions, and Kinesis, at a glance. See you there.

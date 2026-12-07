@@ -1,0 +1,115 @@
+1
+00:00:00,600 --> 00:00:14,390
+A refund at ShopKart is seven steps. Check the order. Check the return. Refund the card. Update the stock. Email the customer. Notify accounts. And if the card refund fails, retry, then alert a human.
+
+2
+00:00:14,690 --> 00:00:23,340
+Written as one big function, it's a maze of if-else and try-catch. And when step four fails at midnight, nobody knows where it stopped.
+
+3
+00:00:23,640 --> 00:00:32,290
+AWS has tools for exactly this. One to route events, one to run workflows step by step, and one for streams of data.
+
+4
+00:00:33,090 --> 00:00:34,780
+Events and workflows.
+
+5
+00:00:35,080 --> 00:00:47,310
+Quick recap. SQS queues hand off work, and SNS topics fan one message out to many subscribers. Now three more tools, for events, multi-step workflows, and real-time streams.
+
+6
+00:00:47,610 --> 00:00:49,860
+So here's the one line to remember.
+
+7
+00:00:50,160 --> 00:01:03,370
+EventBridge routes events to the right targets by rules. Step Functions runs a multi-step workflow, with retries and branches you can see. Kinesis handles continuous streams of data in real time.
+
+8
+00:01:03,670 --> 00:01:16,640
+EventBridge first. Events land on an event bus. They come from your own apps, from more than two hundred AWS services, like an EC2 instance stopping, and from SaaS partners, like a payment provider.
+
+9
+00:01:16,940 --> 00:01:30,230
+Rules match events by their content. For example, every order with a total above fifty thousand rupees goes to the fraud check function. Other orders go elsewhere. The sender doesn't need to know who's listening.
+
+10
+00:01:30,530 --> 00:01:39,500
+EventBridge also has a scheduler, for jobs like generate the sales report every night at one a.m. It's the modern replacement for cron.
+
+11
+00:01:39,800 --> 00:01:52,330
+Now Step Functions. You draw the workflow as a state machine. Each step is a state. Call a Lambda function, call an AWS service directly, wait, choose a branch, or run steps in parallel.
+
+12
+00:01:52,630 --> 00:02:04,660
+Retries and error handling are part of the definition, not buried in code. Retry the card refund three times, with a growing wait. If it still fails, go to the alert a human step.
+
+13
+00:02:04,960 --> 00:02:13,870
+And you can see every run in the console, step by step, in green and red. When the midnight refund fails, you know exactly where, and why.
+
+14
+00:02:14,170 --> 00:02:24,720
+Standard workflows can run for up to a year, perfect for waiting on approvals. Express workflows are for very high volume, short runs, up to five minutes.
+
+15
+00:02:25,020 --> 00:02:39,030
+And Kinesis. Kinesis Data Streams carries a continuous stream of records, like click events, app logs, or sensor readings, in order, per shard. Many consumers can read the same stream, and replay it, for up to a year.
+
+16
+00:02:39,330 --> 00:02:50,100
+And Amazon Data Firehose is the simple delivery pipe. It takes a stream and drops it into S3, Redshift, or OpenSearch, in batches, with no code to write.
+
+17
+00:02:50,400 --> 00:03:01,270
+Think of a big wedding. EventBridge is the announcer. When the bride arrives, the band, the photographer and the caterers all react to that one announcement, each in their own way.
+
+18
+00:03:01,570 --> 00:03:13,460
+Step Functions is the wedding planner's checklist, step by step, with a backup plan for every step. And Kinesis is the live camera feed, a constant stream that many screens watch at once.
+
+19
+00:03:13,760 --> 00:03:15,450
+Okay, pause and think.
+
+20
+00:03:15,750 --> 00:03:25,120
+ShopKart's order approval needs a manager's sign-off, which can take up to three days, and then continues automatically. Which service coordinates that?
+
+21
+00:03:31,420 --> 00:03:44,530
+Step Functions, with a standard workflow. It can wait for days for the approval, then continue with the next steps, and you can see exactly where every order is. A single Lambda function can't wait more than fifteen minutes.
+
+22
+00:03:44,830 --> 00:03:59,180
+So, the seven-step refund? It becomes a Step Functions workflow. The card refund retries on its own, a human is alerted if it still fails, and when something breaks at midnight, the console shows exactly which step, and why.
+
+23
+00:03:59,480 --> 00:04:19,250
+Exam tip. React to events from AWS services or SaaS apps, or run jobs on a schedule, means EventBridge. Coordinate multiple steps with retries and human approval means Step Functions. Real-time streaming data with replay means Kinesis Data Streams. Loading streams into S3 or Redshift means Firehose.
+
+24
+00:04:19,550 --> 00:04:29,900
+Common mistake. Chaining Lambda functions by having each one call the next. Failures become invisible, and retries get messy. Use Step Functions to orchestrate.
+
+25
+00:04:30,200 --> 00:04:31,625
+Quick recap.
+
+26
+00:04:31,925 --> 00:04:38,895
+One. EventBridge routes events from apps, AWS services and partners, by rules, and runs schedules.
+
+27
+00:04:39,195 --> 00:04:45,625
+Two. Step Functions runs visible, multi-step workflows, with retries, branches and long waits.
+
+28
+00:04:45,925 --> 00:04:52,115
+Three. Kinesis Data Streams carries real-time streams. Firehose delivers them to storage.
+
+29
+00:04:52,415 --> 00:05:00,645
+Up next, a new module. Monitoring and operations, starting with CloudWatch metrics, logs, alarms and dashboards. See you there.

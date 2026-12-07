@@ -1,0 +1,119 @@
+1
+00:00:00,600 --> 00:00:08,010
+ShopKart's production environment was built by hand, over two years, by four different engineers, clicking in the console.
+
+2
+00:00:08,310 --> 00:00:17,340
+Now the business wants a second copy, for testing. Nobody remembers every setting. It takes three weeks, and the copy still isn't quite the same.
+
+3
+00:00:17,640 --> 00:00:25,350
+Clicking is great for learning. But for anything you'll build twice, or must rebuild after a disaster, you write it down as code.
+
+4
+00:00:26,150 --> 00:00:28,980
+Infrastructure as code, and CloudFormation.
+
+5
+00:00:29,280 --> 00:00:43,250
+Quick recap. Over this course, we've built a VPC, load balancers, Auto Scaling, RDS, S3, queues, and security services, mostly by clicking in the console. Now let's capture all of it as code.
+
+6
+00:00:43,550 --> 00:00:45,800
+So here's the one line to remember.
+
+7
+00:00:46,100 --> 00:00:57,030
+Infrastructure as code means describing your resources in text files, so you can review them, version them, and create the same environment again, exactly, with one command.
+
+8
+00:00:57,330 --> 00:01:04,600
+Why bother? Four reasons. Repeatable. Dev, test and production are built from the same files, so they really match.
+
+9
+00:01:04,900 --> 00:01:20,630
+Reviewable. A change to a security group is a pull request, that a teammate reads before it's applied. Recoverable. If a Region fails, you rebuild the whole environment somewhere else. And documented. The code is the up-to-date description of what exists.
+
+10
+00:01:20,930 --> 00:01:35,920
+CloudFormation is AWS's own IaC service. You write a template, in YAML or JSON. It lists resources, like a VPC, subnets, a security group, and an Auto Scaling group, with their settings.
+
+11
+00:01:36,220 --> 00:01:46,170
+Parameters let you reuse one template for different environments, like the instance size. And outputs return useful values, like the load balancer's address.
+
+12
+00:01:46,470 --> 00:02:00,880
+When you deploy a template, CloudFormation creates a stack. It works out the order for you. The VPC before the subnets, the subnets before the servers. If anything fails, it rolls the whole stack back, so you're never left half-built.
+
+13
+00:02:01,180 --> 00:02:08,330
+And deleting the stack deletes everything it created, in the right order. That's how we'll clean up our labs in one step.
+
+14
+00:02:08,630 --> 00:02:19,060
+Before updating a stack, create a change set. It shows exactly what will change. Which resources will be modified, and which will be replaced, before anything happens.
+
+15
+00:02:19,360 --> 00:02:29,030
+Pay attention to replacements. Changing some properties, like a database's identifier, means delete and recreate. A change set warns you first.
+
+16
+00:02:29,330 --> 00:02:41,980
+And drift detection. If someone changes a resource by hand in the console, CloudFormation can detect that the real resource no longer matches the template. Then you fix the code, or undo the click.
+
+17
+00:02:42,280 --> 00:02:51,850
+For many accounts and Regions at once, StackSets deploy the same template everywhere, for example a baseline of CloudTrail and Config in every account.
+
+18
+00:02:52,150 --> 00:03:01,160
+Think of a building's architectural drawings. With drawings, you can build the same house again in another city, and a new team understands it in a day.
+
+19
+00:03:01,460 --> 00:03:13,450
+Without them, every repair starts with guessing where the pipes are. CloudFormation templates are your infrastructure's drawings, and a change set is the architect's review before any wall is touched.
+
+20
+00:03:13,750 --> 00:03:15,460
+Okay, pause and think.
+
+21
+00:03:15,760 --> 00:03:23,490
+A teammate wants to update the production stack, and isn't sure if the change will recreate the database. What should they do first?
+
+22
+00:03:29,790 --> 00:03:41,980
+Create a change set. It shows which resources will be modified and which will be replaced, before anything is applied. If the database shows as replaced, stop and rethink the change.
+
+23
+00:03:42,280 --> 00:03:54,290
+So, the test environment that took three weeks? With CloudFormation, it's the production template, with test parameters, deployed in one command. Identical, reviewable, and gone again with one delete.
+
+24
+00:03:54,590 --> 00:04:09,240
+Exam tip. Repeatable, consistent environments across accounts or Regions means infrastructure as code, with CloudFormation and StackSets. Preview changes means change sets. Find manual changes means drift detection.
+
+25
+00:04:09,540 --> 00:04:21,410
+Common mistake. Fixing production by hand after deploying it with CloudFormation. Now the code and reality differ, and the next update may undo your fix. Change the template instead.
+
+26
+00:04:21,710 --> 00:04:23,135
+Quick recap.
+
+27
+00:04:23,435 --> 00:04:29,925
+One. Infrastructure as code makes environments repeatable, reviewable, recoverable and documented.
+
+28
+00:04:30,225 --> 00:04:36,295
+Two. CloudFormation turns a template into a stack, in the right order, with rollback on failure.
+
+29
+00:04:36,595 --> 00:04:43,645
+Three. Change sets preview updates, drift detection catches manual changes, and StackSets go multi-account.
+
+30
+00:04:43,945 --> 00:04:53,295
+Up next, choosing your IaC tool. CloudFormation, the AWS CDK, and Terraform, side by side. See you there.

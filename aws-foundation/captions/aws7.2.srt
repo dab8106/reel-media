@@ -1,0 +1,115 @@
+1
+00:00:00,600 --> 00:00:07,490
+Here's a surprising number. AWS Lambda gives you one million free requests every month, forever.
+
+2
+00:00:07,790 --> 00:00:17,260
+For many small apps, the monthly bill for their backend is literally zero. And when traffic jumps to a thousand requests a second, it just keeps working.
+
+3
+00:00:17,560 --> 00:00:28,070
+No servers, no containers to manage, no capacity to plan. You write a function, and AWS runs it when something happens. Let's see how, and where it bites.
+
+4
+00:00:28,870 --> 00:00:30,520
+Serverless with Lambda.
+
+5
+00:00:30,820 --> 00:00:43,890
+Quick recap. With ECS on Fargate, AWS runs our containers without servers to manage. But the containers are still running all the time, waiting for traffic. Lambda goes one step further.
+
+6
+00:00:44,190 --> 00:00:46,440
+So here's the one line to remember.
+
+7
+00:00:46,740 --> 00:00:57,170
+Lambda runs your code only when an event happens, scales automatically from zero to thousands of copies, and bills you per request and per millisecond of run time.
+
+8
+00:00:57,470 --> 00:01:05,540
+A Lambda function is just code, in Python, Node dot js, Java, Go, and more, with a handler that receives an event.
+
+9
+00:01:05,840 --> 00:01:19,470
+And events come from everywhere. An HTTP request through API Gateway. A file uploaded to S3. A message on a queue. A change in DynamoDB. Or a schedule, like every night at two a.m.
+
+10
+00:01:19,770 --> 00:01:28,240
+For ShopKart, when a customer places an order, a function sends the confirmation email. It runs for half a second, and then it's gone.
+
+11
+00:01:28,540 --> 00:01:41,310
+Now scaling. Each request needs its own copy of the function, called an execution environment. A hundred requests at the same moment means a hundred copies running in parallel. That's concurrency.
+
+12
+00:01:41,610 --> 00:01:55,100
+By default, an account can run one thousand concurrent executions per Region, and you can ask for more. You can also reserve concurrency for an important function, or cap a function so it can't overwhelm your database.
+
+13
+00:01:55,400 --> 00:02:07,790
+Then cold starts. When there's no warm copy ready, Lambda has to create one, load your code, and start the runtime. That first request is slower, sometimes by a few hundred milliseconds or more.
+
+14
+00:02:08,090 --> 00:02:18,540
+Most apps never notice. If yours does, use provisioned concurrency to keep copies warm, or SnapStart for Java and some other runtimes, and keep your package small.
+
+15
+00:02:18,840 --> 00:02:32,930
+And the limits. A single invocation can run for at most fifteen minutes. Memory goes from one hundred and twenty eight megabytes up to ten gigabytes, and CPU grows with memory. The local temp disk is up to ten gigabytes.
+
+16
+00:02:33,230 --> 00:02:47,920
+Pricing is simple. You pay per request, and per gigabyte-second, memory multiplied by run time. Idle time costs nothing. And the free tier, one million requests and four hundred thousand gigabyte-seconds a month, never expires.
+
+17
+00:02:48,220 --> 00:02:57,530
+Think of an auto-rickshaw stand. You don't own a vehicle, and you don't pay while you're waiting. Rickshaws appear when riders arrive, and you pay only for the ride.
+
+18
+00:02:57,830 --> 00:03:06,080
+A rush of riders? More rickshaws come. And sometimes the first rickshaw of the morning takes a minute to start. That's your cold start.
+
+19
+00:03:06,380 --> 00:03:08,070
+Okay, pause and think.
+
+20
+00:03:08,370 --> 00:03:15,960
+A nightly job processes a big file, and takes about forty minutes. Your team wants to move it to Lambda. Good idea?
+
+21
+00:03:22,260 --> 00:03:34,950
+Not as one function. Lambda stops any invocation at fifteen minutes. Split the work into smaller pieces, coordinate them with Step Functions, or run it as a container task on Fargate instead.
+
+22
+00:03:35,250 --> 00:03:48,900
+So, a backend that costs zero, and survives a spike? That's Lambda for event-driven work, like ShopKart's order emails. Pay only when it runs, scale to thousands of copies, and keep each job under fifteen minutes.
+
+23
+00:03:49,200 --> 00:04:02,230
+Exam tip. Event-driven processing, unpredictable traffic, no servers to manage, and short tasks means Lambda. Anything that runs longer than fifteen minutes is never a single Lambda function.
+
+24
+00:04:02,530 --> 00:04:15,240
+Common mistake. Letting a Lambda function scale without limits in front of a small database. A thousand copies can open a thousand connections. Cap the concurrency, or use RDS Proxy.
+
+25
+00:04:15,540 --> 00:04:16,965
+Quick recap.
+
+26
+00:04:17,265 --> 00:04:23,875
+One. Lambda runs code on events, from API calls, files, queues, database changes or schedules.
+
+27
+00:04:24,175 --> 00:04:29,445
+Two. Each request gets its own copy. Watch concurrency limits and cold starts.
+
+28
+00:04:29,745 --> 00:04:34,675
+Three. Up to fifteen minutes per run, and you pay per request and per millisecond.
+
+29
+00:04:34,975 --> 00:04:41,125
+Up next, APIs with API Gateway, and when serverless is the wrong choice. See you there.

@@ -1,0 +1,119 @@
+1
+00:00:00,600 --> 00:00:05,070
+What happens when your only web server gets a million visitors in an hour?
+
+2
+00:00:05,370 --> 00:00:14,760
+It slows down, then stops. And even on a quiet day, if that one server needs a reboot for a patch, your whole site goes dark for those minutes.
+
+3
+00:00:15,060 --> 00:00:22,670
+The fix is to run several servers, and put one smart front door in front of them. That front door is a load balancer.
+
+4
+00:00:23,470 --> 00:00:24,920
+Load balancing.
+
+5
+00:00:25,220 --> 00:00:38,950
+Quick recap. An EC2 instance is a virtual server, with an EBS disk that keeps its data. And for high availability, we put servers in at least two Availability Zones. Now let's share the traffic between them.
+
+6
+00:00:39,250 --> 00:00:41,480
+So here's the one line to remember.
+
+7
+00:00:41,780 --> 00:00:52,970
+A load balancer is one address for your users. Behind it, it spreads the traffic over healthy servers, in several zones, and stops sending traffic to any server that fails.
+
+8
+00:00:53,270 --> 00:01:03,380
+Let's see the parts. The listener is the door. For example, HTTPS on port four four three. Rules on the listener decide where each request goes.
+
+9
+00:01:03,680 --> 00:01:12,390
+A target group is the list of servers behind the door. EC2 instances, IP addresses, containers, or even Lambda functions.
+
+10
+00:01:12,690 --> 00:01:25,500
+And health checks. Every few seconds, the load balancer calls a path, like slash health, on every target. If a target fails a few checks in a row, it's marked unhealthy, and gets no traffic until it recovers.
+
+11
+00:01:25,800 --> 00:01:34,970
+AWS has two main types. The Application Load Balancer, or ALB, works at the HTTP level. It reads the request.
+
+12
+00:01:35,270 --> 00:01:49,260
+So it can route by path, like slash API to the API servers, and slash images to another group. Or by host name, like admin dot shopkart dot com. It's the default choice for websites and APIs.
+
+13
+00:01:49,560 --> 00:02:01,290
+The Network Load Balancer, or NLB, works at the TCP and UDP level. It doesn't read the request, it just forwards connections, very fast, with very low latency.
+
+14
+00:02:01,590 --> 00:02:12,800
+It can have a fixed IP address in each zone, which some customers need for their firewall rules. Use it for non-HTTP traffic, gaming, or extreme performance.
+
+15
+00:02:13,100 --> 00:02:23,070
+Now HTTPS. You need a certificate. AWS Certificate Manager gives you public certificates for free, and renews them automatically.
+
+16
+00:02:23,370 --> 00:02:37,720
+You attach the certificate to the load balancer's listener. The load balancer handles the encryption, so your servers don't have to. And you can redirect every plain HTTP request to HTTPS with one rule.
+
+17
+00:02:38,020 --> 00:02:51,950
+One more thing. Put the load balancer in public subnets in at least two zones, and the servers in private subnets in the same zones. The load balancer itself is managed by AWS, and spread across those zones for you.
+
+18
+00:02:52,250 --> 00:03:01,360
+Think of the token counter at a busy bank. Customers don't pick a cashier. They take a token, and the counter sends them to the next free cashier.
+
+19
+00:03:01,660 --> 00:03:12,130
+If a cashier goes on break, the counter simply stops sending people to that window. That counter is your load balancer, and the health check is how it knows who's on break.
+
+20
+00:03:12,430 --> 00:03:14,120
+Okay, pause and think.
+
+21
+00:03:14,420 --> 00:03:23,130
+Your load balancer shows all targets as unhealthy, but the app works fine when you open a server directly. What's the most likely cause?
+
+22
+00:03:29,430 --> 00:03:43,380
+The health check is failing, not the app. Usually the health check path is wrong, or the server's security group doesn't allow traffic from the load balancer. Check the path, and allow the load balancer's security group on the app port.
+
+23
+00:03:43,680 --> 00:03:56,030
+So, a million visitors? Several servers behind one load balancer, in two zones. And patching? Take one server out, patch it, put it back. The load balancer keeps the site running the whole time.
+
+24
+00:03:56,330 --> 00:04:09,660
+Exam tip. Routing by URL path or host name means ALB. Static IP addresses, TCP or UDP, or millions of requests per second with very low latency means NLB.
+
+25
+00:04:09,960 --> 00:04:20,910
+Common mistake. Allowing the whole internet into the app servers. Allow only the load balancer's security group. Users should reach the servers only through the load balancer.
+
+26
+00:04:21,210 --> 00:04:22,635
+Quick recap.
+
+27
+00:04:22,935 --> 00:04:29,225
+One. A load balancer is one address that spreads traffic over healthy targets in several zones.
+
+28
+00:04:29,525 --> 00:04:39,495
+Two. ALB reads HTTP and routes by path or host. NLB forwards TCP and UDP, fast, with fixed IPs.
+
+29
+00:04:39,795 --> 00:04:45,665
+Three. Free certificates from ACM go on the listener, and health checks decide who gets traffic.
+
+30
+00:04:45,965 --> 00:04:55,195
+Up next, Auto Scaling. Adding servers when traffic grows, removing them when it falls, and replacing broken ones automatically. See you there.

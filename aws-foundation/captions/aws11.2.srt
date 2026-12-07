@@ -1,0 +1,115 @@
+1
+00:00:00,600 --> 00:00:07,230
+One question I get in every batch is, which one should I learn? CloudFormation, CDK, or Terraform?
+
+2
+00:00:07,530 --> 00:00:14,440
+Search online, and you'll find people who treat this like a cricket rivalry. Each side is sure the others are wrong.
+
+3
+00:00:14,740 --> 00:00:23,010
+The truth is calmer. All three are good. They make different trade-offs. Let's line them up, so you can choose for your team, and for your career.
+
+4
+00:00:23,810 --> 00:00:27,300
+CloudFormation versus C D K versus Terraform.
+
+5
+00:00:27,600 --> 00:00:42,570
+Quick recap. Infrastructure as code describes resources in files. CloudFormation turns templates into stacks, with change sets, drift detection and rollback. Now let's compare it with the two other tools you'll meet in job descriptions.
+
+6
+00:00:42,870 --> 00:00:45,120
+So here's the one line to remember.
+
+7
+00:00:45,420 --> 00:00:58,910
+CloudFormation is AWS's native YAML. The CDK lets you write CloudFormation in a real programming language. And Terraform is a separate tool that works across many clouds, and keeps its own state.
+
+8
+00:00:59,210 --> 00:01:10,660
+CloudFormation. Built into AWS, no extra tool to install, and AWS keeps track of what exists for you. New AWS features usually arrive here early.
+
+9
+00:01:10,960 --> 00:01:17,990
+The downside is long YAML files, with limited logic. Loops and conditions are possible, but clumsy.
+
+10
+00:01:18,290 --> 00:01:29,940
+The AWS CDK, the Cloud Development Kit. You write TypeScript, Python, Java, or another language. Real loops, functions, classes, and your editor's autocomplete.
+
+11
+00:01:30,240 --> 00:01:47,590
+High-level constructs do a lot in a few lines. For example, one construct creates a load balanced Fargate service, with the VPC, cluster and load balancer, set up with sensible defaults. Under the hood, the CDK generates a CloudFormation template, and deploys it as a stack.
+
+12
+00:01:47,890 --> 00:02:01,240
+Terraform, from HashiCorp. Its own language, HCL, which is simple and readable. And providers for AWS, Azure, Google Cloud, and hundreds of other services, like GitHub, Cloudflare and Datadog.
+
+13
+00:02:01,540 --> 00:02:17,230
+Terraform keeps a state file that records what it created. For a team, you store that state remotely, for example in an S3 bucket, with locking so two people can't apply at the same time. Terraform plan shows what will change, much like a change set.
+
+14
+00:02:17,530 --> 00:02:27,200
+And note the license. Newer Terraform versions use a business source license. There's also OpenTofu, an open source fork that works the same way.
+
+15
+00:02:27,500 --> 00:02:38,310
+So how do you choose? An AWS-only team that likes YAML, or wants no extra tools, CloudFormation. Developers who'd rather write code than YAML, the CDK.
+
+16
+00:02:38,610 --> 00:02:56,240
+A company on more than one cloud, or with lots of non-AWS services to manage, Terraform. And for your career? Terraform appears in the most job listings across clouds, and CloudFormation matters for AWS certification exams. Learning both is a strong combination.
+
+17
+00:02:56,540 --> 00:03:05,290
+Think of building a house. CloudFormation is filling in the government's official form. Precise, accepted everywhere in that city, but long.
+
+18
+00:03:05,590 --> 00:03:16,640
+The CDK is an architect's software that fills in that same form for you. And Terraform is a contractor who builds in any city, with his own notebook of what he's built.
+
+19
+00:03:16,940 --> 00:03:18,650
+Okay, pause and think.
+
+20
+00:03:18,950 --> 00:03:30,360
+Your company runs on AWS and Azure, and also manages GitHub repositories and Cloudflare DNS as code. Which IaC tool fits best?
+
+21
+00:03:36,660 --> 00:03:49,530
+Terraform. It has providers for AWS, Azure, GitHub and Cloudflare, so one tool and one workflow covers all of them. CloudFormation and the CDK only manage AWS.
+
+22
+00:03:49,830 --> 00:04:04,400
+So, which one should you learn? For your team, choose by its clouds and its people. For your career, Terraform and CloudFormation together cover most job listings and every AWS exam. And our Terraform course goes much deeper.
+
+23
+00:04:04,700 --> 00:04:19,070
+Exam tip. On AWS exams, the native answer for provisioning AWS resources as code is CloudFormation. Define infrastructure in a programming language that becomes CloudFormation means the CDK.
+
+24
+00:04:19,370 --> 00:04:29,660
+Common mistake. Keeping Terraform state on one person's laptop. Store it remotely, like in S3 with locking, or the team will overwrite each other's changes.
+
+25
+00:04:29,960 --> 00:04:31,385
+Quick recap.
+
+26
+00:04:31,685 --> 00:04:38,515
+One. CloudFormation is AWS-native, with nothing to install, and AWS tracks the state.
+
+27
+00:04:38,815 --> 00:04:45,365
+Two. The CDK lets developers write infrastructure in real code, and generates CloudFormation.
+
+28
+00:04:45,665 --> 00:04:51,655
+Three. Terraform works across clouds and services, with a state file that teams store remotely.
+
+29
+00:04:51,955 --> 00:05:00,465
+Up next, the final module. Cost, reliability and the Well-Architected way, starting with how AWS charges you. See you there.

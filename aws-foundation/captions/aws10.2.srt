@@ -1,0 +1,111 @@
+1
+00:00:00,600 --> 00:00:10,550
+Two in the morning. ShopKart's login page suddenly gets fifty thousand requests a minute, from thousands of IP addresses, trying stolen passwords.
+
+2
+00:00:10,850 --> 00:00:19,060
+Meanwhile, someone is typing strange text into the search box. Quote, or one equals one. They're trying to trick the database.
+
+3
+00:00:19,360 --> 00:00:29,550
+Your security groups can't stop either attack. Both arrive on port four four three, looking like normal web traffic. You need a firewall that reads the requests.
+
+4
+00:00:30,350 --> 00:00:32,000
+Protecting the edge.
+
+5
+00:00:32,300 --> 00:00:48,190
+Quick recap. Security groups and network ACLs filter by IP address, port and protocol. KMS and Secrets Manager protect data and secrets. But attacks that look like normal web requests need a different kind of protection, at the edge.
+
+6
+00:00:48,490 --> 00:00:50,740
+So here's the one line to remember.
+
+7
+00:00:51,040 --> 00:01:07,390
+AWS WAF is a web application firewall. It inspects each HTTP request, and blocks the bad ones by rules. Shield protects against denial-of-service floods. And Firewall Manager applies these protections across all your accounts.
+
+8
+00:01:07,690 --> 00:01:22,520
+You attach WAF to the front door. A CloudFront distribution, an Application Load Balancer, an API Gateway, and a few others. It looks at every request, the IP, the headers, the URL, the body, and decides allow, block, or count.
+
+9
+00:01:22,820 --> 00:01:40,910
+Rules live in a web ACL. The easiest start is AWS managed rule groups. A core rule set for common attacks, a SQL injection set, a known bad inputs set, and a list of IP addresses with a bad reputation. One click each, kept up to date by AWS.
+
+10
+00:01:41,210 --> 00:01:51,220
+Then your own rules. Block countries you don't sell to. Allow only your office IP on the admin page. And require a CAPTCHA on suspicious requests.
+
+11
+00:01:51,520 --> 00:02:03,050
+And the rule that saves ShopKart at two a.m. A rate-based rule. If one IP sends more than, say, one hundred requests to slash login in five minutes, block it for a while.
+
+12
+00:02:03,350 --> 00:02:12,000
+There's also a bot control rule group, and an account takeover prevention group, made for login pages under attack with stolen passwords.
+
+13
+00:02:12,300 --> 00:02:27,870
+Now Shield. Shield Standard is on for every AWS customer, automatically, at no cost. It protects against the common network-level floods, like SYN floods and UDP reflection, on CloudFront, Route 53 and more.
+
+14
+00:02:28,170 --> 00:02:43,340
+Shield Advanced is a paid subscription, at about three thousand dollars a month. You get protection for bigger and smarter attacks, a twenty four by seven response team, and cost protection, so a DDoS doesn't also leave you with a huge scaling bill.
+
+15
+00:02:43,640 --> 00:03:00,530
+And Firewall Manager. In a company with fifty accounts, you don't want to set up WAF fifty times. Firewall Manager, with AWS Organizations, applies the same WAF rules, Shield protections, and security group policies to every account, including new ones, automatically.
+
+16
+00:03:00,830 --> 00:03:06,920
+Think of a shopping mall. The security group is the gate that checks you're coming through an allowed entrance.
+
+17
+00:03:07,220 --> 00:03:20,550
+WAF is the guard who looks inside every bag. Shield is the crowd control team on a festival day. And Firewall Manager is the head of security, who makes sure every mall in the chain follows the same rules.
+
+18
+00:03:20,850 --> 00:03:22,560
+Okay, pause and think.
+
+19
+00:03:22,860 --> 00:03:34,450
+One IP address sends thousands of requests a minute to ShopKart's login page. Your load balancer's security group allows port four four three from everywhere. What stops it?
+
+20
+00:03:40,750 --> 00:03:53,320
+A WAF rate-based rule on the load balancer, or on CloudFront. It counts requests per IP, and blocks any IP over the limit. A security group can't count requests or read URLs.
+
+21
+00:03:53,620 --> 00:04:07,510
+So, the two a.m. attack? The rate-based rule blocks the login flood, IP by IP. The SQL injection rule set blocks the strange search text. And Shield quietly absorbs any network flood in the background.
+
+22
+00:04:07,810 --> 00:04:23,900
+Exam tip. Protect against SQL injection, cross-site scripting, or block by country or IP means WAF. Limit requests per IP means a WAF rate-based rule. DDoS protection with a response team and cost protection means Shield Advanced.
+
+23
+00:04:24,200 --> 00:04:35,010
+Common mistake. Trying to stop SQL injection with security groups or network ACLs. They only see IPs and ports. Reading the request is WAF's job.
+
+24
+00:04:35,310 --> 00:04:36,735
+Quick recap.
+
+25
+00:04:37,035 --> 00:04:45,505
+One. WAF reads HTTP requests at CloudFront, load balancers and API Gateway, with managed and custom rules.
+
+26
+00:04:45,805 --> 00:04:53,815
+Two. Rate-based rules stop floods from single IPs. Shield Standard is free, Shield Advanced adds a response team.
+
+27
+00:04:54,115 --> 00:04:59,005
+Three. Firewall Manager applies the same protections across every account.
+
+28
+00:04:59,305 --> 00:05:06,955
+Up next, detecting threats. GuardDuty, Security Hub, Inspector, Macie and Detective, in one map. See you there.

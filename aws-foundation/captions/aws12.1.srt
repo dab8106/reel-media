@@ -1,0 +1,119 @@
+1
+00:00:00,600 --> 00:00:11,210
+Two companies run exactly the same servers on AWS, every hour of the year. One pays the full price. The other pays about forty percent less.
+
+2
+00:00:11,510 --> 00:00:17,560
+Same instances, same Region, same performance. The only difference is how they agreed to pay.
+
+3
+00:00:17,860 --> 00:00:27,490
+And there's a third company that pays almost nothing for its nightly batch jobs, by using AWS's spare capacity. Let's see how all three do it.
+
+4
+00:00:28,290 --> 00:00:30,300
+How A.W.S. charges you.
+
+5
+00:00:30,600 --> 00:00:42,350
+Quick recap. All through this course, we've used Free Tier sizes and cleaned up after every lab. Now let's understand the bill properly, because in a real job, cost is part of the architecture.
+
+6
+00:00:42,650 --> 00:00:44,900
+So here's the one line to remember.
+
+7
+00:00:45,200 --> 00:00:56,870
+You pay for what you use, but the price depends on how you commit. On-Demand for flexibility, Savings Plans or Reserved Instances for steady use, and Spot for work that can be interrupted.
+
+8
+00:00:57,170 --> 00:01:10,100
+The basics first. Compute is billed by time. Linux EC2 instances, per second. Storage is billed per gigabyte per month. And requests, for services like S3 and Lambda, per million.
+
+9
+00:01:10,400 --> 00:01:25,670
+And data transfer. Data coming into AWS is free. Data going out to the internet is charged per gigabyte. Data between Availability Zones is charged too, in both directions. And NAT gateways charge for every gigabyte they process.
+
+10
+00:01:25,970 --> 00:01:36,280
+That's why a chatty app spread across zones, or a big download served without CloudFront, can surprise you. Data transfer is the line on the bill people forget.
+
+11
+00:01:36,580 --> 00:01:45,850
+On-Demand is the default. No commitment, pay by the second, stop anytime. Perfect for new projects, spiky workloads, and anything short.
+
+12
+00:01:46,150 --> 00:01:58,020
+Savings Plans. You commit to spending a fixed amount per hour, like ten dollars an hour, for one or three years. In return, you get a big discount, up to around seventy percent, on that usage.
+
+13
+00:01:58,320 --> 00:02:12,930
+Compute Savings Plans are flexible. They apply across instance families, sizes, Regions, and even Fargate and Lambda. EC2 Instance Savings Plans give a bigger discount, but stay with one instance family in one Region.
+
+14
+00:02:13,230 --> 00:02:25,860
+Reserved Instances are the older way, a similar commitment for a specific instance type. For RDS, ElastiCache and some other services, reservations are still how you get the discount.
+
+15
+00:02:26,160 --> 00:02:37,990
+And Spot Instances. AWS's spare capacity, at up to ninety percent off. The catch is, AWS can take the instance back, with a two-minute warning, when it needs the capacity.
+
+16
+00:02:38,290 --> 00:02:48,160
+So use Spot for work that can be interrupted and resumed. Batch jobs, image processing, CI builds, big data. Never for your only database.
+
+17
+00:02:48,460 --> 00:03:02,730
+The smart pattern is a mix. Cover your steady baseline with a Savings Plan. Run the daily ups and downs On-Demand. And send interruptible work to Spot. An Auto Scaling group can even mix On-Demand and Spot in one group.
+
+18
+00:03:03,030 --> 00:03:13,580
+Think of travelling by train. On-Demand is buying a ticket at the counter whenever you travel. A Savings Plan is a monthly pass, much cheaper if you travel every day.
+
+19
+00:03:13,880 --> 00:03:24,330
+And Spot is a cheap ticket on any empty seat, with one rule. If a reserved passenger shows up, you move. Great for a relaxed trip. Not for the day of your exam.
+
+20
+00:03:24,630 --> 00:03:26,320
+Okay, pause and think.
+
+21
+00:03:26,620 --> 00:03:39,650
+ShopKart runs ten instances all day, every day, and adds up to twenty more during evening peaks. It also renders product videos overnight, and can restart any job that's interrupted. How should it pay?
+
+22
+00:03:45,950 --> 00:03:56,380
+A Savings Plan for the steady ten. On-Demand for the evening extras. And Spot for the overnight video rendering, because those jobs can be interrupted and restarted.
+
+23
+00:03:56,680 --> 00:04:10,450
+So, how did the second company pay forty percent less? A Savings Plan on the servers it runs all year. And the third company? Spot Instances for its nightly batch jobs. Same AWS, smarter commitments.
+
+24
+00:04:10,750 --> 00:04:27,440
+Exam tip. Steady, predictable usage for one to three years means Savings Plans or Reserved Instances. Flexible, fault-tolerant, interruptible work at the lowest cost means Spot. Short, unpredictable workloads that can't be interrupted means On-Demand.
+
+25
+00:04:27,740 --> 00:04:38,630
+Common mistake. Ignoring data transfer. Cross-zone traffic, NAT gateway processing, and downloads served without CloudFront can cost more than the servers themselves.
+
+26
+00:04:38,930 --> 00:04:40,355
+Quick recap.
+
+27
+00:04:40,655 --> 00:04:47,605
+One. Compute by time, storage per gigabyte, and data transfer out, across zones and through NAT, is charged.
+
+28
+00:04:47,905 --> 00:04:54,155
+Two. Savings Plans and Reserved Instances cut steady costs by up to around seventy percent.
+
+29
+00:04:54,455 --> 00:04:59,585
+Three. Spot gives up to ninety percent off for interruptible work. Mix all three.
+
+30
+00:04:59,885 --> 00:05:06,615
+Up next, keeping costs under control. Budgets, Cost Explorer, tags, and right-sizing. See you there.

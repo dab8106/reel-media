@@ -1,0 +1,111 @@
+1
+00:00:00,600 --> 00:00:09,010
+Monday morning. The production database's security group is open to the whole internet. Nobody on the team admits to changing it.
+
+2
+00:00:09,310 --> 00:00:15,480
+Was it a mistake? A script? Or someone who shouldn't have access at all? Without records, you'll never know.
+
+3
+00:00:15,780 --> 00:00:24,710
+AWS keeps those records for you. Two services answer two different questions. Who did what? And how did this resource change over time?
+
+4
+00:00:25,510 --> 00:00:26,885
+Who did what.
+
+5
+00:00:27,185 --> 00:00:37,495
+Quick recap. CloudWatch tells us how our resources are performing, with metrics, logs and alarms. But it doesn't tell us who changed them. That's a different kind of record.
+
+6
+00:00:37,795 --> 00:00:40,025
+So here's the one line to remember.
+
+7
+00:00:40,325 --> 00:00:50,975
+CloudTrail records who did what in your account, every API call. AWS Config records what each resource looked like over time, and checks it against your rules.
+
+8
+00:00:51,275 --> 00:01:06,105
+Every action in AWS is an API call. Clicking in the console, running the CLI, an SDK in your code. CloudTrail records them. Who made the call, from which IP address, when, what they asked for, and whether it worked.
+
+9
+00:01:06,405 --> 00:01:17,375
+Management events, like creating a server or changing a security group, are recorded automatically, and you can search the last ninety days in the console's event history, for free.
+
+10
+00:01:17,675 --> 00:01:29,205
+For anything longer, create a trail. It delivers every event to an S3 bucket, for as long as you keep them. Turn it on for all Regions, and for every account in your organization.
+
+11
+00:01:29,505 --> 00:01:40,435
+Data events, like every read of every S3 object, or every Lambda invocation, are off by default, because there can be billions. Turn them on only where you need them.
+
+12
+00:01:40,735 --> 00:01:53,825
+And protect the trail itself. Store it in a separate, locked-down account. Turn on log file validation, so you can prove nobody edited the logs. An attacker's first move is often to turn off logging.
+
+13
+00:01:54,125 --> 00:02:08,915
+Now AWS Config. Config records the configuration of your resources, and every change. So you can open the database's security group, and see its whole history. What it looked like on Friday, and exactly when it changed.
+
+14
+00:02:09,215 --> 00:02:22,625
+And Config rules check your resources continuously. No security group open to the world on port twenty two. Every EBS volume encrypted. Every S3 bucket blocks public access.
+
+15
+00:02:22,925 --> 00:02:32,695
+Anything that breaks a rule shows up as non-compliant. And with automatic remediation, Config can even fix it, for example by closing the open port.
+
+16
+00:02:32,995 --> 00:02:41,365
+Think of a building. CloudTrail is the CCTV and the visitor register. It shows who walked in, when, and which door they opened.
+
+17
+00:02:41,665 --> 00:02:50,675
+Config is the building's floor plan, kept for every day, plus the safety inspector who walks around checking that every fire exit is clear.
+
+18
+00:02:50,975 --> 00:02:52,665
+Okay, pause and think.
+
+19
+00:02:52,965 --> 00:03:03,455
+An auditor asks two questions. Who deleted the old backup bucket last month? And are all our EBS volumes encrypted right now? Which service answers which?
+
+20
+00:03:09,755 --> 00:03:23,625
+CloudTrail answers who deleted the bucket, because deleting a bucket is an API call it recorded. Config answers whether every EBS volume is encrypted, with a Config rule that checks it continuously.
+
+21
+00:03:23,925 --> 00:03:38,835
+So, the security group that opened itself? CloudTrail shows exactly who called authorize security group ingress, and from where. Config shows the before and after. And a Config rule with remediation would have closed it within minutes.
+
+22
+00:03:39,135 --> 00:03:55,705
+Exam tip. Find who made a change, or investigate API activity, means CloudTrail. Track configuration changes and check compliance continuously means AWS Config. Prove logs weren't tampered with means CloudTrail log file validation.
+
+23
+00:03:56,005 --> 00:04:07,395
+Common mistake. Relying on the ninety-day event history alone. For investigations and audits, you need a trail that stores events in S3 for as long as your rules require.
+
+24
+00:04:07,695 --> 00:04:09,120
+Quick recap.
+
+25
+00:04:09,420 --> 00:04:16,410
+One. CloudTrail records every API call. Ninety days are free, and a trail keeps them in S3.
+
+26
+00:04:16,710 --> 00:04:21,260
+Two. Protect the trail, in a separate account, with log file validation.
+
+27
+00:04:21,560 --> 00:04:28,050
+Three. AWS Config keeps each resource's history, and rules flag and fix non-compliance.
+
+28
+00:04:28,350 --> 00:04:36,660
+Up next, operating fleets of servers with Systems Manager. Session Manager, Parameter Store, and Patch Manager. See you there.

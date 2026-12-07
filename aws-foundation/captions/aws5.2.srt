@@ -1,0 +1,119 @@
+1
+00:00:00,600 --> 00:00:10,770
+Here's a number that surprises people. In Amazon Aurora, every piece of your data is stored six times, across three Availability Zones, automatically.
+
+2
+00:00:11,070 --> 00:00:17,380
+You could lose a whole zone, plus one more copy, and still keep writing. And you never set any of it up.
+
+3
+00:00:17,680 --> 00:00:26,970
+Aurora looks like MySQL or PostgreSQL to your app. Underneath, it's built very differently. Let's see how, and when it's worth paying for.
+
+4
+00:00:27,770 --> 00:00:29,180
+Amazon Aurora.
+
+5
+00:00:29,480 --> 00:00:44,150
+Quick recap. RDS runs a relational database for you, with a Multi-AZ standby for failover, read replicas for performance, and point-in-time recovery. Aurora is part of RDS, but with a different design underneath.
+
+6
+00:00:44,450 --> 00:00:46,700
+So here's the one line to remember.
+
+7
+00:00:47,000 --> 00:01:00,850
+Aurora is a MySQL and PostgreSQL compatible database, where the storage is a separate, shared layer, copied six times across three zones. That's what makes it fast, durable, and quick to fail over.
+
+8
+00:01:01,150 --> 00:01:13,140
+In normal RDS, each database server has its own EBS disk, and the standby has another copy. In Aurora, all the database instances share one cluster volume.
+
+9
+00:01:13,440 --> 00:01:24,710
+That volume keeps six copies of your data, two in each of three zones. It grows automatically, in small steps, up to over a hundred terabytes. You never size a disk again.
+
+10
+00:01:25,010 --> 00:01:37,620
+An Aurora cluster has one writer instance, and up to fifteen reader instances, called Aurora Replicas. Because they all read the same shared storage, replicas are usually only milliseconds behind.
+
+11
+00:01:37,920 --> 00:01:46,130
+Your app gets two endpoints. The writer endpoint always points to the current writer. The reader endpoint spreads reads over the replicas.
+
+12
+00:01:46,430 --> 00:01:56,760
+If the writer fails, Aurora promotes a replica to be the new writer, usually in under thirty seconds. There's no data to copy, because the storage is already shared.
+
+13
+00:01:57,060 --> 00:02:10,050
+Now, Aurora Serverless version two. Instead of choosing an instance size, you set a minimum and maximum capacity. Aurora scales up and down in fine steps, within seconds, as load changes.
+
+14
+00:02:10,350 --> 00:02:17,480
+It's great for spiky or unpredictable traffic, and for dev and test databases that sit idle most of the day.
+
+15
+00:02:17,780 --> 00:02:27,490
+And Aurora Global Database. One primary Region, and up to several read-only secondary Regions, kept in sync with a typical lag under one second.
+
+16
+00:02:27,790 --> 00:02:39,760
+Users far away read locally. And if the primary Region fails, you promote a secondary Region to take writes, usually within about a minute. That's disaster recovery across Regions.
+
+17
+00:02:40,060 --> 00:02:54,350
+So when is Aurora worth it? When you need high throughput, fast failover, many read replicas, or global reach. For a small app with steady, light traffic, plain RDS PostgreSQL is often cheaper and perfectly fine.
+
+18
+00:02:54,650 --> 00:03:04,560
+Think of a shared office library. In normal RDS, every team keeps its own copy of every book, and copies pages to the backup team all day.
+
+19
+00:03:04,860 --> 00:03:17,630
+In Aurora, there's one central library with six copies of every book, in three buildings. Every team reads from it. If one team leader is out, the next one sits down and carries on. No books to move.
+
+20
+00:03:17,930 --> 00:03:19,640
+Okay, pause and think.
+
+21
+00:03:19,940 --> 00:03:31,330
+ShopKart expands to Europe. European users need fast reads, and the business wants to survive the loss of the whole Mumbai Region with about a minute of downtime. What do you choose?
+
+22
+00:03:37,630 --> 00:03:49,740
+Aurora Global Database. A secondary Region in Europe serves fast local reads, with less than a second of lag. And if Mumbai fails, you promote Europe to be the primary in about a minute.
+
+23
+00:03:50,040 --> 00:04:03,190
+So, six copies across three zones, and you never set it up? That shared storage is the whole secret. It's why replicas are milliseconds behind, why failover takes seconds, and why you never size a disk again.
+
+24
+00:04:03,490 --> 00:04:19,320
+Exam tip. Cross-Region disaster recovery with an RPO of about a second and an RTO of about a minute, for a relational database, means Aurora Global Database. Unpredictable database load means Aurora Serverless version two.
+
+25
+00:04:19,620 --> 00:04:29,350
+Common mistake. Choosing Aurora for every small app by default. For light, steady workloads, standard RDS is usually simpler and cheaper.
+
+26
+00:04:29,650 --> 00:04:31,075
+Quick recap.
+
+27
+00:04:31,375 --> 00:04:37,745
+One. Aurora shares one storage volume, six copies across three zones, that grows by itself.
+
+28
+00:04:38,045 --> 00:04:43,395
+Two. One writer, up to fifteen readers, and failover usually under thirty seconds.
+
+29
+00:04:43,695 --> 00:04:50,705
+Three. Serverless version two for changing load. Global Database for other Regions and disaster recovery.
+
+30
+00:04:51,005 --> 00:04:59,635
+Up next, a very different kind of database. DynamoDB, keys, capacity modes and indexes, and when NoSQL fits. See you there.

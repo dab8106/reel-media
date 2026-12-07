@@ -1,0 +1,119 @@
+1
+00:00:00,600 --> 00:00:09,710
+You type shopkart dot com, and press enter. Before a single byte of the page loads, one question has to be answered. Which IP address is that?
+
+2
+00:00:10,010 --> 00:00:16,920
+Answer it slowly, and every visit starts late. Answer it wrongly, and users land on a server that's down.
+
+3
+00:00:17,220 --> 00:00:27,870
+On AWS, that question is answered by Route 53. And it can do much more than look up an address. It can steer users to the fastest, or the healthiest, place.
+
+4
+00:00:28,670 --> 00:00:30,160
+Route 53.
+
+5
+00:00:30,460 --> 00:00:44,150
+Quick recap. ShopKart now runs behind a load balancer, with data in RDS, a cache, and images on CloudFront. But users don't type load balancer addresses. They type a name. Let's connect the name.
+
+6
+00:00:44,450 --> 00:00:46,700
+So here's the one line to remember.
+
+7
+00:00:47,000 --> 00:00:58,410
+Route 53 is AWS's DNS service. It turns names into addresses, and with routing policies and health checks, it decides which address each user gets.
+
+8
+00:00:58,710 --> 00:01:13,020
+It starts with a hosted zone. A container for all the records of one domain, like shopkart dot com. A public hosted zone answers the internet. A private hosted zone answers only inside your VPCs.
+
+9
+00:01:13,320 --> 00:01:22,590
+You can also register the domain itself in Route 53, or keep it at your current registrar and just point it to Route 53's name servers.
+
+10
+00:01:22,890 --> 00:01:39,720
+Inside the zone are records. An A record maps a name to an IPv4 address. AAAA is for IPv6. CNAME points one name to another name. MX is for email, and TXT holds text, often for proving you own the domain.
+
+11
+00:01:40,020 --> 00:01:50,890
+And every record has a TTL, how long resolvers may cache the answer. Long TTLs mean fewer lookups. Short TTLs mean changes spread faster.
+
+12
+00:01:51,190 --> 00:02:02,860
+Now an AWS special, the alias record. It points a name directly at an AWS resource, like a load balancer, a CloudFront distribution, or an S3 website.
+
+13
+00:02:03,160 --> 00:02:16,010
+Why not a CNAME? Two reasons. A CNAME can't be used at the root of the domain, the bare shopkart dot com. An alias can. And alias queries to AWS resources are free.
+
+14
+00:02:16,310 --> 00:02:28,520
+Now the clever part. Routing policies. Simple routing just returns one answer. Weighted routing splits traffic by percentage, like ninety percent to the old version and ten percent to the new one.
+
+15
+00:02:28,820 --> 00:02:40,450
+Latency routing sends each user to the Region that answers them fastest. Failover routing sends everyone to the primary, and switches to a backup when the primary's health check fails.
+
+16
+00:02:40,750 --> 00:02:53,840
+Geolocation routes by where the user is, like Indian users to the Mumbai site, for language or legal reasons. And there's geoproximity, multivalue answer, and IP-based routing for special cases.
+
+17
+00:02:54,140 --> 00:03:05,230
+Health checks make it all work. Route 53 checks an endpoint from locations around the world. If it fails, that record stops being returned, and users go somewhere healthy.
+
+18
+00:03:05,530 --> 00:03:11,680
+Think of a city's helpline for a big hospital chain. You call one number, and ask for the hospital.
+
+19
+00:03:11,980 --> 00:03:26,730
+Simple routing gives everyone the same address. Latency routing gives you the closest branch. Failover sends you to the backup branch when the main one is closed. And the health check is the helpline calling each branch first, to check it's open.
+
+20
+00:03:27,030 --> 00:03:28,740
+Okay, pause and think.
+
+21
+00:03:29,040 --> 00:03:40,190
+ShopKart runs in Mumbai and in Frankfurt. You want each user sent to the Region that responds fastest for them, and away from any Region that's down. Which routing policy?
+
+22
+00:03:46,490 --> 00:03:58,240
+Latency routing, with health checks on each record. Users get the Region with the lowest latency for them, and if one Region's health check fails, Route 53 stops sending users there.
+
+23
+00:03:58,540 --> 00:04:14,030
+So, the question behind every visit, which address? Route 53 answers it from edge locations around the world, in milliseconds. An alias points the bare domain at the load balancer, and health checks keep users away from anything that's down.
+
+24
+00:04:14,330 --> 00:04:30,060
+Exam tip. Pointing the zone apex, the bare domain, to a load balancer or CloudFront means an alias record. Active-passive disaster recovery means failover routing. Testing a new version with a small share of users means weighted routing.
+
+25
+00:04:30,360 --> 00:04:39,150
+Common mistake. Trying to put a CNAME at the root of the domain. DNS doesn't allow it. On AWS, use an alias record.
+
+26
+00:04:39,450 --> 00:04:40,875
+Quick recap.
+
+27
+00:04:41,175 --> 00:04:47,985
+One. A hosted zone holds a domain's records. Public for the internet, private for your VPCs.
+
+28
+00:04:48,285 --> 00:04:54,215
+Two. Alias records point to AWS resources, work at the root, and are free to query.
+
+29
+00:04:54,515 --> 00:04:59,245
+Three. Routing policies and health checks decide which answer each user gets.
+
+30
+00:04:59,545 --> 00:05:05,895
+Up next, going global. CloudFront in depth, Global Accelerator, and when you need each. See you there.
