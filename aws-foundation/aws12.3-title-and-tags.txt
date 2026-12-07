@@ -1,0 +1,5 @@
+TITLE:
+AWS Disaster Recovery Strategies (RPO, RTO) and the Well-Architected Framework | AWS Foundation
+
+TAGS:
+AWS disaster recovery, RPO RTO, pilot light, warm standby, multi-site, Well-Architected Framework, AWS reliability, AWS, AWS tutorial, AWS for beginners, Amazon Web Services, AWS Solutions Architect Associate, SAA-C03, AWS Foundation, dabeer.ai

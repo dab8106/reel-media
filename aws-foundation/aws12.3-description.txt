@@ -1,0 +1,30 @@
+"Everything fails, all the time." The question is how much it hurts. RPO, RTO, four DR strategies and the six Well-Architected pillars.
+
+In this lesson:
+• RPO and RTO, with real numbers
+• Backup and restore, pilot light, warm standby, multi-site active-active
+• AWS tools for DR, and testing the plan
+• The six pillars of the Well-Architected Framework
+• The free Well-Architected Tool
+• Exam tips for choosing a DR strategy
+
+Chapters
+0:00 Everything fails
+0:29 Quick recap
+0:43 The one line to remember
+0:57 RPO and RTO
+1:22 Four DR strategies
+2:32 The Well-Architected Framework
+3:07 Family documents
+3:29 Pause and think
+4:05 Back to the story
+4:21 Exam tip and common mistake
+4:49 Recap
+5:11 Up next
+
+Full course with labs and quizzes (free): https://webmagicinformatica.com/courses/aws-foundation
+Playlist: https://www.youtube.com/playlist?list=PLAJYYJfF5KYI
+
+Next lesson: The capstone project: ShopKart deployed three ways.
+
+#AWS #CloudComputing #AWSForBeginners
